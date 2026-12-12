@@ -673,6 +673,14 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-12 泰语首页最小改稿与英文搜索描述修正
+
+- 基于 2026-12-12 只读 GSC 28 天数据（`2026-11-13..2026-12-10`，`web`，`/th/` 为全站第 7 大流量页：`534` 点击、`9,707` 曝光、CTR `5.5%`、平均排名 `5.6`，主力词含 `แปลงรูปเป็นพิกเซล`、`ทำภาพเป็นพิกเซล`、`แปลงรูปเป็น pixel art`、`พิกเซลอาร์ต`）及源码实证（`home.seoDescription` 整段为纯英文且构建时被截断，首屏 `heroTitle`/`heroSubtitle`/`heroSubtitle2`/`entrySupports` 缺失触发英文回退，`wplace` 含直译品牌名与不实的 `ไม่มีขีดจำกัดขนาด`；而 `tool.clickToChoose` 原本已是泰语 `คลิกเพื่อเลือก`），用户批准参照 2026-11-27 印尼语首页模板执行泰语 `/th/` 最小改稿并干净发布上线。
+- 仅修改 `public/locales/th/translation.json` 中的 9 个字符串（修改 `wplace.title`、`wplace.desc`、`wplace.features.size.title`、`wplace.features.size.desc`、`home.seoDescription` 共 5 键；新增 `home.heroTitle`、`home.heroSubtitle`、`home.heroSubtitle2`、`home.entrySupports` 共 4 键），完全不动 `home.seoTitle`（48 字符）、`canonical`、`hreflang`、`FAQPage` JSON-LD、FAQ、Explore、编辑器、其他语言、英文页面或业务 JSX 代码。
+- 字符数核对（按字符计数）：最终 `title` 为 `ตัวแปลงรูปภาพเป็นพิกเซลอาร์ต | Pixel Art Village`（48 字符，未修改）；最终 `meta[name="description"]` 为 `แปลงรูปภาพเป็นพิกเซลอาร์ตออนไลน์ฟรีที่ Pixel Art Village แปลง PNG, JPG, GIF หรือ WEBP ในเบราว์เซอร์ ปรับขนาดพิกเซลและจานสี ดูตัวอย่างสดแล้วดาวน์โหลดทันที`（153 字符，符合 150–160 字符规则且低于构建 155 字符截断阈值，无截断/省略号）。
+- 保持边界说明：泰语 FAQ、Explore 英文回退、其他次级页面的旧直译品牌名及导出面板文案留待后续单轮处理。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build`（含 `verify:dist`、`validate-page-ownership`、`verify-cache-redirects`）全部通过；243 页 HTML 中仅 `th/index.html` 的描述标签（`meta`/`og`/`twitter` 均 153 字符一致且无截断）、首页 JSON-LD 描述与静态可见正文变化（旧英文首屏、`ไม่มีขีดจำกัดขนาด` 与 `ผู้ใช้หมู่บ้านศิลปะพิกเซล` 清零，全部新泰语文案 100% 命中），其余 12 个泰语预渲染页仅底部内联翻译同步更新，非泰语 230 页零变化；独立 Chrome 桌面 1440×900 与手机 390×844（mobile/touch 模拟）双端零脚本错误、零 hydration 警告、零横向溢出，核验 `title`（48 字符）、`meta[name="description"]`（153 字符）及全部可见文案 100% 匹配，桌面端实测上传并导出可解码透明 PNG（`256×256`，`topLeftAlpha: 0`，23,551 字节），已目视核查 3 张双端截图；`tests/upload-readiness.spec.js` 17/17 零重试通过（46.3s）。
+
 ## 2026-11-27 印尼语首页最小改稿、英文搜索描述修正与上传提示补译
 
 - 基于 2026-11-25 只读 GSC 28 天数据（`2026-10-27..2026-11-23`，`web`、`final`，`/id/` 为全站非英文曝光第 1：`29,899` 曝光、`883` 点击 `+33`，平均排名 `5.36`，但 CTR 仅 `2.95%`）及源码实证（`home.seoDescription` 整段为纯英文），用户批准执行印尼语 `/id/` 首页最小改稿，并在目视验收后批准一并修正首屏上传框内未翻译的 `upload.clickToChoose` 后干净发布上线。
