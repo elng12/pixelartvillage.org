@@ -62,7 +62,9 @@
       "photo2sprite": "Photo to sprite converter",
       "retroMaker": "Retro game graphics maker",
       "pixelate": "Pixelate image online",
-      "8bit": "8-bit art generator"
+      "8bit": "8-bit art generator",
+      "pixel32x32": "32x32 pixel art converter",
+      "pixel16x16": "16x16 pixel art converter"
     },
     "badges": {
       "twelveTools": "Featured on Twelve.tools",

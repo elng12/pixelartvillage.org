@@ -54,7 +54,9 @@ test.describe('Static pages visibility', () => {
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0)
     await expect(page.locator('text=/gmail/i')).toHaveCount(0)
     await expect(page.locator('footer a[href="https://github.com/pixelartvillage/pixelartvillage"]')).toHaveCount(0)
-    await expect(page.locator('footer a[href="/converter/jpg-to-pixel-art/"]')).toHaveCount(0)
+    await expect(page.locator('footer a[href="/converter/jpg-to-pixel-art/"]')).toHaveCount(1)
+    await expect(page.locator('footer a[href="/converter/32x32-pixel-art/"]')).toHaveCount(1)
+    await expect(page.locator('footer a[href="/converter/16x16-pixel-art/"]')).toHaveCount(1)
   })
 
   test('404 page no longer promotes the JPG converter', async ({ page }) => {

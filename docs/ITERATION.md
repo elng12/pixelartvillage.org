@@ -673,6 +673,12 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-12 全站页脚补齐 32x32 / 16x16 / JPG 三条转换器内链
+
+- 基于 2026-12-12 只读 GSC 28 天数据（`2026-11-13..2026-12-10`，`web`，`/converter/32x32-pixel-art/` 位列全站第 8：`527` 点击、`10,539` 曝光、平均排名 `6.6`；`/converter/16x16-pixel-art/` 位列第 12：`402` 点击、`8,005` 曝光、平均排名 `6.5`；`/converter/jpg-to-pixel-art/` 位列第 20：`68` 点击、`892` 曝光、平均排名 `16.6`）及站内内链核查（全站页脚挂了其余 9 个转换器，独漏这 3 个页面），用户批准仅在全站页脚补齐这 3 条关键词锚文本内链并干净发布上线。
+- 严格最小范围：仅修改 `src/components/Footer.jsx`（在 Tools 栏补 `/converter/32x32-pixel-art/` 与 `/converter/16x16-pixel-art/`，在 Formats 栏补 `/converter/jpg-to-pixel-art/`，均复用既有 `FooterToolLink` 多语言与俄语直链规则）、`public/locales/en/translation.json` 及同步副本 `src/locales/en.json`（新增 `footer.links.pixel32x32` = `32x32 pixel art converter`、`footer.links.pixel16x16` = `16x16 pixel art converter`；`footer.links.jpg2pixel` 原本在全部 19 种语言均已完备）、同步更新 `tests/pages.spec.js` 中 2026-03-30 旧版页脚不含 JPG 的断言为核验 3 条新链接存在，以及本节记录。完全不改任何页面的 `title`、`meta description`、`H1`、正文、`canonical`、`hreflang` 或 `JSON-LD`。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build`（含 `validate-page-ownership`、`embed-en-locale`、`seo:check`、`verify:dist`、`verify-cache-redirects`）全部通过；243 页 HTML 静态比对显示全部 243 页 SEO 标签、canonical、hreflang 与 JSON-LD 零变化，英文首页 `dist/index.html` SSR HTML 已直接包含全部 12 个转换器页链接（俄语页脚保持直链英文 + `(на английском)`）；系统 Chrome 桌面 1440×900 与手机 390×844（mobile/touch 模拟）零脚本错误、零 hydration 警告、零横向溢出，实测点击 3 条新链接均可正常跳转目标转换器页，已目视核查双端页脚截图；`tests/pages.spec.js` 与 `tests/upload-readiness.spec.js` 单 worker 共 25/25 零重试通过（1.4m）。
+
 ## 2026-12-12 泰语首页最小改稿与英文搜索描述修正
 
 - 基于 2026-12-12 只读 GSC 28 天数据（`2026-11-13..2026-12-10`，`web`，`/th/` 为全站第 7 大流量页：`534` 点击、`9,707` 曝光、CTR `5.5%`、平均排名 `5.6`，主力词含 `แปลงรูปเป็นพิกเซล`、`ทำภาพเป็นพิกเซล`、`แปลงรูปเป็น pixel art`、`พิกเซลอาร์ต`）及源码实证（`home.seoDescription` 整段为纯英文且构建时被截断，首屏 `heroTitle`/`heroSubtitle`/`heroSubtitle2`/`entrySupports` 缺失触发英文回退，`wplace` 含直译品牌名与不实的 `ไม่มีขีดจำกัดขนาด`；而 `tool.clickToChoose` 原本已是泰语 `คลิกเพื่อเลือก`），用户批准参照 2026-11-27 印尼语首页模板执行泰语 `/th/` 最小改稿并干净发布上线。

@@ -295,12 +295,15 @@ function Footer({ copy }) {
                 <li><FooterToolLink to="/converter/8-bit-art-generator/">{linkLabel('8bit')}</FooterToolLink></li>
                 <li><FooterToolLink to="/converter/retro-game-graphics-maker/">{linkLabel('retroMaker')}</FooterToolLink></li>
                 <li><FooterToolLink to="/converter/photo-to-sprite-converter/">{linkLabel('photo2sprite')}</FooterToolLink></li>
+                <li><FooterToolLink to="/converter/32x32-pixel-art/">{linkLabel('pixel32x32')}</FooterToolLink></li>
+                <li><FooterToolLink to="/converter/16x16-pixel-art/">{linkLabel('pixel16x16')}</FooterToolLink></li>
               </ul>
             </div>
             <div>
               <p className="text-gray-200 font-semibold mb-3">{t('footer.formats')}</p>
               <ul className="space-y-2 text-sm">
                 <li><FooterToolLink to="/converter/png-to-pixel-art/">{t('footer.links.png2pixel')}</FooterToolLink></li>
+                <li><FooterToolLink to="/converter/jpg-to-pixel-art/">{t('footer.links.jpg2pixel')}</FooterToolLink></li>
                 <li><FooterToolLink to="/converter/gif-to-pixel-art/">{linkLabel('gif2pixel')}</FooterToolLink></li>
                 <li><FooterToolLink to="/converter/webp-to-pixel-art/">{linkLabel('webp2pixel')}</FooterToolLink></li>
               </ul>
