@@ -311,8 +311,8 @@
     "title": "Sprache auswählen"
   },
   "wplace": {
-    "title": "Perfektes Tool für Pixelart Village Benutzer",
-    "desc": "Der ultimative Begleiter für Pixelkunst Village — konvertiere jedes Bild in saubere Pixelvisuals mit Vorschau in Echtzeit, intelligenten Paletten und sofortigem Export. Erstelle Pixelkunst mit unseren Bildtools.",
+    "title": "Hauptvorteile von Pixel Art Village",
+    "desc": "Wandeln Sie Bilder bei Pixel Art Village mit Live-Vorschau, benutzerdefinierten Paletten und direktem Export direkt im Browser in saubere Pixel Art um.",
     "features": {
       "free": {
         "title": "100% kostenlos",
@@ -327,8 +327,8 @@
         "desc": "Intuitive Benutzeroberfläche und schnelles Feedback. Konvertieren Sie jedes Bild mit nur wenigen Klicks in malbare Pixel-Visuals mit benutzerdefinierten Palette-Optionen."
       },
       "size": {
-        "title": "Keine Größenbeschränkungen",
-        "desc": "Bilder in beliebiger Größe hochladen — von winzigen Symbolen bis zu großen Grafiken — mit flüssiger Skalierung und responsiven Bildvorschauen unter Verwendung erweiterter Paletten."
+        "title": "Upload-Größenlimit",
+        "desc": "Maximale Dateigröße: 10 MiB (10.485.760 Bytes). Bilder mit einer längsten Seite über 2200 Pixel werden vor der Verarbeitung proportional verkleinert."
       }
     }
   },
@@ -654,7 +654,11 @@
   },
   "home": {
     "seoTitle": "Bild zu Pixel Art Konverter | Pixel Art Village",
-    "seoDescription": "Image to pixel art online with Pixel Art Village. Adjust pixel size and palettes, preview live, and export crisp sprites, icons, or retro graphics in seconds."
+    "seoDescription": "Bild in Pixel Art umwandeln – kostenlos online bei Pixel Art Village. PNG, JPG, GIF & WEBP im Browser anpassen, Pixelgröße wählen und direkt herunterladen.",
+    "heroTitle": "Bild zu Pixel Art Konverter",
+    "heroSubtitle": "Wandeln Sie PNG-, JPG-, GIF- und WEBP-Bilder kostenlos im Browser in Pixel Art um. Passen Sie Pixelgröße, Farbpalette und Dithering mit Live-Vorschau an.",
+    "heroSubtitle2": "Laden Sie ein Bild hoch und sehen Sie jede Änderung direkt in der Live-Vorschau. Die gesamte Verarbeitung erfolgt lokal im Browser auf Ihrem Gerät.",
+    "entrySupports": "Unterstützt PNG, JPG, GIF und WEBP. Maximale Dateigröße: 10 MiB; Bilder mit einer längsten Seite über 2200 Pixel werden vor der Verarbeitung proportional verkleinert."
   },
   "header": {
     "mainNav": "Hauptnavigation",
