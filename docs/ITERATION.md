@@ -673,6 +673,13 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-13 阿拉伯语首页最小改稿与英文搜索描述修正
+
+- 基于 2026-12-12 只读 GSC 28 天数据（`2026-11-13..2026-12-10`，`web`，`/ar/` 为全站第 13 大流量页：`277` 点击、`7,289` 曝光、平均排名 `6.8`，但 CTR 仅 `3.8%`，主力词含 `تحويل الصور الى بكسل`、`بيكسل`、`بكسل ارت`、`فن البكسل`）及源码实证（`home.seoDescription` 整段为纯英文且构建时被截断，首屏 `heroTitle`/`heroSubtitle`/`heroSubtitle2`/`entrySupports` 缺失触发英文回退，`wplace` 含直译品牌名 `قرية فن البكسل` 与不实的 `لا حدود للحجم`；`tool.clickToChoose` 原本已是阿拉伯语 `انقر للاختيار`），用户批准参照印尼语/泰语模板执行阿拉伯语 `/ar/` 首页最小改稿并干净发布上线。
+- 严格最小范围：仅修改 `public/locales/ar/translation.json` 中的 9 个字符串（修改 `wplace.title`、`wplace.desc`、`wplace.features.size.title`、`wplace.features.size.desc`、`home.seoDescription` 共 5 键；新增 `home.heroTitle`、`home.heroSubtitle`、`home.heroSubtitle2`、`home.entrySupports` 共 4 键），完全不动 `home.seoTitle`（46 字符）、`canonical`、`hreflang`、`FAQPage` JSON-LD、FAQ、Explore、编辑器、其他语言、英文页面或业务 JSX 代码。
+- 字符数核对（按字符计数）：最终 `title` 为 `محول الصورة إلى فن البيكسل | Pixel Art Village`（46 字符，未修改）；最终 `meta[name="description"]` 为 `أداة تحويل الصور إلى فن البكسل مجانا على Pixel Art Village. حول PNG وJPG وGIF وWEBP في المتصفح واضبط حجم البكسل ولوحة الألوان مع معاينة مباشرة وتنزيل فوري.`（155 字符，符合 150–160 字符规则且不超构建 155 字符截断阈值，无截断/省略号）。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build`（含 `validate-page-ownership`、`seo:check`、`verify:dist`、`verify-cache-redirects`）全部通过；243 页 HTML 静态比对中仅 `ar/index.html` 的描述标签（`meta`/`og`/`twitter` 均 155 字符一致无截断）、首页 JSON-LD 描述与静态可见正文变化（旧英文首屏、`لا حدود للحجم`、`قرية فن البكسل` 清零，全部新阿拉伯语文案 100% 命中），其余 12 个阿拉伯语预渲染页仅底部内联翻译同步更新，非阿拉伯语 230 页零变化；系统 Chrome 桌面 1440×900 与手机 390×844（mobile/touch 模拟）双端 `lang="ar"`、`dir="rtl"`、零脚本错误、零 hydration 警告、零横向溢出，桌面实测上传并导出透明 PNG（`256×256`，`topLeftAlpha: 0`，23,551 字节），已目视核查 3 张双端 RTL 截图；`tests/upload-readiness.spec.js` 17/17 零重试通过（48.9s）。
+
 ## 2026-12-12 全站页脚补齐 32x32 / 16x16 / JPG 三条转换器内链
 
 - 基于 2026-12-12 只读 GSC 28 天数据（`2026-11-13..2026-12-10`，`web`，`/converter/32x32-pixel-art/` 位列全站第 8：`527` 点击、`10,539` 曝光、平均排名 `6.6`；`/converter/16x16-pixel-art/` 位列第 12：`402` 点击、`8,005` 曝光、平均排名 `6.5`；`/converter/jpg-to-pixel-art/` 位列第 20：`68` 点击、`892` 曝光、平均排名 `16.6`）及站内内链核查（全站页脚挂了其余 9 个转换器，独漏这 3 个页面），用户批准仅在全站页脚补齐这 3 条关键词锚文本内链并干净发布上线。
