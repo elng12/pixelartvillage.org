@@ -181,7 +181,11 @@
   },
   "home": {
     "seoTitle": "Konwerter obrazu na pixel art | Pixel Art Village",
-    "seoDescription": "Image to pixel art online with Pixel Art Village. Adjust pixel size and palettes, preview live, and export crisp sprites, icons, or retro graphics in seconds."
+    "seoDescription": "Zamień zdjęcie lub obraz na pixel art online za darmo w Pixel Art Village. Wybierz rozmiar pikseli i paletę dla PNG, JPG, GIF i WEBP i pobierz od razu.",
+    "heroTitle": "Konwerter obrazu na pixel art",
+    "heroSubtitle": "Zamień obrazy i zdjęcia PNG, JPG, GIF oraz WEBP na pixel art za darmo w przeglądarce. Dostosuj rozmiar pikseli, paletę kolorów i dithering z podglądem na żywo.",
+    "heroSubtitle2": "Prześlij obraz i od razu zobacz każdą zmianę w podglądzie na żywo. Całe przetwarzanie odbywa się lokalnie w przeglądarce na Twoim urządzeniu.",
+    "entrySupports": "Obsługuje PNG, JPG, GIF i WEBP. Maksymalny rozmiar pliku: 10 MiB; obrazy o dłuższym boku powyżej 2200 pikseli są proporcjonalnie zmniejszane przed przetwarzaniem."
   },
   "header": {
     "mainNav": "Główna nawigacja",
@@ -271,8 +275,8 @@
     "title": "Select language"
   },
   "wplace": {
-    "title": "Doskonałe narzędzie do pixel artu dla użytkowników wioski",
-    "desc": "The ultimate companion for pixel art Village — convert any image into clean pixel visuals with real‑time preview, smart palettes, and instant export. Create pixel art with our image tools.",
+    "title": "Najważniejsze zalety Pixel Art Village",
+    "desc": "Zamieniaj zdjęcia i obrazy w czysty pixel art bezpośrednio w przeglądarce dzięki Pixel Art Village — z podglądem na żywo, własnymi paletami i szybkim eksportem.",
     "features": {
       "free": {
         "title": "100% Darmowe",
@@ -287,8 +291,8 @@
         "desc": "Intuicyjny interfejs i szybka informacja zwrotna. Zamień dowolny obraz w pikselowe wizualizacje nadające się do malowania w zaledwie kilku kliknięciach, korzystając z opcji niestandardowej palety."
       },
       "size": {
-        "title": "Brak limitów rozmiaru",
-        "desc": "Przesyłaj obrazy dowolnego rozmiaru — od małych ikon po dużą grafikę — z płynnym skalowaniem i responsywnymi podglądami obrazów wykorzystującymi zaawansowane palety."
+        "title": "Limit rozmiaru pliku",
+        "desc": "Maksymalny rozmiar pliku: 10 MiB (10 485 760 bajtów). Obrazy o dłuższym boku powyżej 2200 pikseli są proporcjonalnie zmniejszane przed przetwarzaniem."
       }
     }
   },
