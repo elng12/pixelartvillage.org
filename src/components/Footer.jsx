@@ -237,8 +237,13 @@ function FooterToolLink({ to, children }) {
   const { t } = useTranslation();
   const className = 'hover:text-white';
 
+  if (currentLocale === 'en') {
+    return <Link to={to} className={className}>{children}</Link>;
+  }
+
   if (currentLocale !== 'ru') {
-    return <LocalizedLink to={to} className={className}>{children}</LocalizedLink>;
+    // Converter landing pages are English-only; link directly to canonical English URLs to avoid /<lang>/converter/* 301s.
+    return <Link to={to} hrefLang="en" className={className}>{children}</Link>;
   }
 
   const russianDestination = RUSSIAN_TOOL_DESTINATIONS[to];

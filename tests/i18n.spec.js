@@ -93,7 +93,9 @@ test.describe('Spanish homepage runtime', () => {
       await footer.scrollIntoViewIfNeeded()
       await expect(footer).toContainText(es.home.footer.mediaFeaturedIn)
       await expect(footer).not.toContainText(en.footer.mediaFeaturedIn)
-      await expect(footer.locator('a[href="/es/converter/photo-to-sprite-converter/"]')).toHaveText(es.home.footer.links.photo2sprite)
+      await expect(footer.locator('a[href="/converter/photo-to-sprite-converter/"]')).toHaveText(es.home.footer.links.photo2sprite)
+      await expect(footer.locator('a[href="/converter/photo-to-sprite-converter/"]')).toHaveAttribute('hreflang', 'en')
+      await expect(footer.locator('a[href^="/es/converter/"]')).toHaveCount(0)
       await expect(footer.locator('img[alt^="Featured on"], img[alt^="Listed on"]')).toHaveCount(0)
       await expectNoHorizontalOverflow(page)
     })
@@ -121,7 +123,7 @@ test.describe('Spanish homepage runtime', () => {
     await page.locator('footer a[href="/es/about/"]').click()
     await expect(page).toHaveURL(/\/es\/about\/$/)
     await expect(page.locator('footer')).not.toContainText(es.home.footer.mediaFeaturedIn)
-    await expect(page.locator('footer a[href="/es/converter/photo-to-sprite-converter/"]')).not.toHaveText(es.home.footer.links.photo2sprite)
+    await expect(page.locator('footer a[href="/converter/photo-to-sprite-converter/"]')).not.toHaveText(es.home.footer.links.photo2sprite)
     await expect(page.locator('main')).not.toContainText(es.home.paletteDescription)
 
     // The existing SPA translation preloader issue is outside this homepage-only change.
@@ -129,8 +131,8 @@ test.describe('Spanish homepage runtime', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es')
     await expect(page.locator('footer')).toContainText(es.footer.mediaFeaturedIn)
     await expect(page.locator('footer')).not.toContainText(es.home.footer.mediaFeaturedIn)
-    await expect(page.locator('footer a[href="/es/converter/image-to-pixel-art/"]')).toHaveText(es.footer.links.generator)
-    await expect(page.locator('footer a[href="/es/converter/photo-to-sprite-converter/"]')).toHaveText(en.footer.links.photo2sprite)
+    await expect(page.locator('footer a[href="/converter/image-to-pixel-art/"]')).toHaveText(es.footer.links.generator)
+    await expect(page.locator('footer a[href="/converter/photo-to-sprite-converter/"]')).toHaveText(en.footer.links.photo2sprite)
 
     await page.locator('header a[href="/es/"]').click()
     await expect(page).toHaveURL(/\/es\/$/)

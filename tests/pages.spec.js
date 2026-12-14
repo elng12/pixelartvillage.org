@@ -78,4 +78,15 @@ test.describe('Static pages visibility', () => {
     const enHtmlTag = (await enRes.text()).match(/<html\b[^>]*>/i)?.[0] || ''
     expect(enHtmlTag).not.toContain('dir="rtl"')
   })
+
+  test('Non-English footer converter links point directly to canonical English URLs', async ({ page }) => {
+    await page.goto('/de/')
+    const footer = page.locator('footer')
+    await expect(footer.locator('a[href^="/de/converter/"]')).toHaveCount(0)
+    const converterLinks = footer.locator('a[href^="/converter/"]')
+    await expect(converterLinks).toHaveCount(12)
+    await expect(footer.locator('a[href="/converter/32x32-pixel-art/"]')).toHaveAttribute('hreflang', 'en')
+    await expect(footer.locator('a[href="/converter/16x16-pixel-art/"]')).toHaveAttribute('hreflang', 'en')
+    await expect(footer.locator('a[href="/converter/jpg-to-pixel-art/"]')).toHaveAttribute('hreflang', 'en')
+  })
 })

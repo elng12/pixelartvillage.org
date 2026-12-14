@@ -673,6 +673,12 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-14 非英非俄页脚 12 条转换器链接改为英文直链
+
+- 基于 Codex 双模型只读审查与线上源码实证：所有 12 个转换器页均只有英文预渲染版本，`public/_redirects:17-33` 会把所有 `/<lang>/converter/*` 301 重定向到 `/converter/:splat`；但 `src/components/Footer.jsx` 中的 `FooterToolLink` 此前只对俄语做了直链处理，导致其余 16 种非英文语言的页脚 12 条转换器链接全部生成带语言前缀的 301 中转地址。
+- 严格最小范围：仅修改 `src/components/Footer.jsx`（`FooterToolLink` 中英语保持 `<Link to={to}>`，俄语保持原有 `RUSSIAN_TOOL_DESTINATIONS` 与 `englishOnly` 规则，其余 16 种非英文语言统一使用 `<Link to={to} hrefLang="en">` 直连规范英文转换器 URL）；同步更新 `tests/i18n.spec.js` 中 4 处原写死 `/es/converter/...` 的选择器并补 `hreflang="en"` 与零 `/es/converter/` 断言；在 `tests/pages.spec.js` 新增非英文页脚 12 条直链回归用例。保留 `public/_redirects` 旧 301 规则防外链断链，不改任何 SEO 标题/描述、canonical、hreflang、文案或英文/俄语页脚行为。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build` 全部通过；243 页 HTML 静态比对确认全站 SEO 元信息零变化、英文页与俄语页零变化、全站页脚已清零所有 `/<lang>/converter/` 带前缀链接，16 个非英非俄语言首页页脚均为 12 条直链且全带 `hreflang="en"`（俄语维持 9 条直链 + 3 条 `/#tool`）；本地预览运行 `tests/i18n.spec.js`（7/7）与 `tests/pages.spec.js`（10/10）共 17/17 零重试通过（11.9s），真实 Chrome 从 `/de/` 点击页脚 `/converter/32x32-pixel-art/` 正常直达英文目标页且零报错、零溢出。
+
 ## 2026-12-14 阿拉伯语预渲染初始 HTML 补齐 dir="rtl"
 
 - 基于 Codex 双模型只读审查与线上 `curl https://pixelartvillage.org/ar/` 实证：`scripts/build/prerender-spa.cjs:2113` 此前仅给 `/ar/blog/` 写入 `dir="rtl"`，导致 `/ar/` 及 `/ar/about/`、`/ar/privacy/`、`/ar/terms/`、`/ar/contact/` 初始 HTML 缺少 `dir="rtl"`，需等客户端 `src/components/LangRoot.jsx:15` 执行后才从 LTR 翻成 RTL。
