@@ -244,8 +244,8 @@
     "title": "Seleziona la lingua"
   },
   "wplace": {
-    "title": "Perfetto strumento per gli utenti di pixel art Village",
-    "desc": "The ultimate companion for pixel art Village — convert any image into clean pixel visuals with real‑time preview, smart palettes, and instant export. Create pixel art with our image tools.",
+    "title": "Punti di forza di Pixel Art Village",
+    "desc": "Trasforma le tue immagini in pixel art pulita direttamente nel browser con Pixel Art Village, grazie ad anteprima dal vivo, palette personalizzate ed esportazione immediata.",
     "features": {
       "free": {
         "title": "100% Gratis",
@@ -260,8 +260,8 @@
         "desc": "Interfaccia intuitiva e feedback rapido. Converti qualsiasi immagine in visualizzazioni pixel dipingibili in pochi click con opzioni palette personalizzate."
       },
       "size": {
-        "title": "Nessun Limite di Dimensione",
-        "desc": "Carica immagini di qualsiasi dimensione — da icone piccole a grafici grandi — con scalabilità fluida e anteprime di immagini responsive utilizzando tavolozze avanzate."
+        "title": "Limite di dimensione file",
+        "desc": "Dimensione massima del file: 10 MiB (10.485.760 byte). Le immagini con lato lungo superiore a 2200 pixel vengono ridimensionate proporzionalmente prima dell'elaborazione."
       }
     }
   },
@@ -593,7 +593,11 @@
   },
   "home": {
     "seoTitle": "Convertitore da Immagine a Pixel Art | Pixel Art Village",
-    "seoDescription": "Image to pixel art online with Pixel Art Village. Adjust pixel size and palettes, preview live, and export crisp sprites, icons, or retro graphics in seconds."
+    "seoDescription": "Converti immagini e foto in pixel art online gratis su Pixel Art Village. Regola dimensione dei pixel e palette per PNG, JPG, GIF e WEBP e scarica subito.",
+    "heroTitle": "Convertitore da Immagine a Pixel Art",
+    "heroSubtitle": "Converti immagini e foto PNG, JPG, GIF e WEBP in pixel art online gratis nel browser. Regola dimensione dei pixel, palette e dithering con anteprima dal vivo.",
+    "heroSubtitle2": "Carica un'immagine e guarda ogni modifica in tempo reale. Tutta l'elaborazione avviene localmente nel browser sul tuo dispositivo.",
+    "entrySupports": "Supporta PNG, JPG, GIF e WEBP. Dimensione massima del file: 10 MiB; le immagini con lato lungo oltre 2200 pixel vengono ridimensionate proporzionalmente prima dell'elaborazione."
   },
   "header": {
     "mainNav": "Navigazione principale",
