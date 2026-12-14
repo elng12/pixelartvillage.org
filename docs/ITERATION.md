@@ -673,6 +673,12 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-14 阿拉伯语预渲染初始 HTML 补齐 dir="rtl"
+
+- 基于 Codex 双模型只读审查与线上 `curl https://pixelartvillage.org/ar/` 实证：`scripts/build/prerender-spa.cjs:2113` 此前仅给 `/ar/blog/` 写入 `dir="rtl"`，导致 `/ar/` 及 `/ar/about/`、`/ar/privacy/`、`/ar/terms/`、`/ar/contact/` 初始 HTML 缺少 `dir="rtl"`，需等客户端 `src/components/LangRoot.jsx:15` 执行后才从 LTR 翻成 RTL。
+- 严格最小范围：仅修改 `scripts/build/prerender-spa.cjs`（将 `r.lang === 'ar' && r.path.startsWith('/ar/blog/')` 放开为 `r.lang === 'ar'`，与客户端 RTL 行为一致），并在 `tests/pages.spec.js` 新增 1 项原始 HTTP 响应 HTML 断言（校验 `/ar/` 等 5 个阿拉伯语路由初始 `<html ...>` 含 `lang="ar"` 与 `dir="rtl"`，英文 `/` 不含 `dir="rtl"`）。不改任何文案、SEO 标题/描述、canonical、hreflang、JSON-LD 或非阿拉伯语页面。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build` 全部通过；243 页 HTML 静态比对中仅 6 个此前缺 `dir="rtl"` 的阿拉伯语预渲染页（`ar/index.html`、`ar/about/index.html`、`ar/privacy/index.html`、`ar/terms/index.html`、`ar/contact/index.html`、`ar/converter/photo-to-sprite-converter/index.html`）由无 `dir` 变为 `dir="rtl"`，全部 13 个阿拉伯语 HTML 均为 `dir="rtl"`，其余 237 页零变化且全站零 SEO 元信息变化；系统 Chrome 在 JS 关闭与 JS 开启两种模式下测试桌面 1440×900 与手机 390×844 访问 `/ar/`，均 HTTP 200、`lang="ar"`、`dir="rtl"`、`direction: rtl`、零脚本错误、零横向溢出，已目视核查无 JS 渲染的双端首屏截图；`tests/pages.spec.js` 9/9 零重试通过（4.1s）。
+
 ## 2026-12-14 波兰语首页最小改稿与英文搜索描述修正
 
 - 基于 2026-12-14 只读 GSC 28 天数据（`2026-11-14..2026-12-11`，`web`，`/pl/`：`259` 点击、`3,560` 曝光、CTR `7.3%`、平均排名 `5.6`，主力词含 `pixel art village`、`pixel art`、`pikselowanie obrazu`、`obraz z pikseli`、`pixel zdjęcia`、`obrazek z pikseli`、`pixel obraz`）及源码实证（`home.seoDescription` 整段为纯英文且构建时被截断，首屏 `heroTitle`/`heroSubtitle`/`heroSubtitle2`/`entrySupports` 缺失触发英文回退，`wplace.title` 误译品牌名为 `dla użytkowników wioski`、`wplace.desc` 整段纯英文、`wplace.features.size` 写不实的 `Brak limitów rozmiaru`；`tool.clickToChoose` 原本已是波兰语 `kliknij, aby wybrać`、`site.name` 原本已是 `Pixel Art Village`），用户批准执行波兰语 `/pl/` 首页最小改稿并干净发布上线（Top 15 中最后一个纯英文描述语种）。

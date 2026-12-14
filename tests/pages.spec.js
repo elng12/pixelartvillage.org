@@ -64,4 +64,18 @@ test.describe('Static pages visibility', () => {
     await expect(page.getByRole('heading', { level: 2, name: /Page not found/i })).toBeVisible()
     await expect(page.getByRole('main').locator('a[href="/converter/image-to-pixel-art/"]')).toBeVisible()
   })
+
+  test('Arabic pre-rendered pages include dir="rtl" in initial HTML', async ({ request }) => {
+    for (const route of ['/ar/', '/ar/about/', '/ar/privacy/', '/ar/terms/', '/ar/contact/']) {
+      const res = await request.get(route)
+      expect(res.status()).toBe(200)
+      const htmlTag = (await res.text()).match(/<html\b[^>]*>/i)?.[0] || ''
+      expect(htmlTag).toContain('lang="ar"')
+      expect(htmlTag).toContain('dir="rtl"')
+    }
+    const enRes = await request.get('/')
+    expect(enRes.status()).toBe(200)
+    const enHtmlTag = (await enRes.text()).match(/<html\b[^>]*>/i)?.[0] || ''
+    expect(enHtmlTag).not.toContain('dir="rtl"')
+  })
 })

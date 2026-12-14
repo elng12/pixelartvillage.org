@@ -2109,8 +2109,8 @@ async function prerender() {
       jsonLd: r.jsonLd,
     })
 
-    // Match the existing client-side Arabic direction only on Blog routes.
-    if (r.lang === 'ar' && r.path.startsWith('/ar/blog/')) {
+    // Match client-side Arabic RTL direction in pre-rendered HTML for all Arabic routes.
+    if (r.lang === 'ar') {
       out = out.replace(/<html\b([^>]*)>/i, (_, attrs) => `<html${attrs.replace(/\sdir=["'][^"']*["']/i, '')} dir="rtl">`)
     }
     out = injectHreflang(out, alternates)
