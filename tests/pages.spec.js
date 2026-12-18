@@ -89,4 +89,25 @@ test.describe('Static pages visibility', () => {
     await expect(footer.locator('a[href="/converter/16x16-pixel-art/"]')).toHaveAttribute('hreflang', 'en')
     await expect(footer.locator('a[href="/converter/jpg-to-pixel-art/"]')).toHaveAttribute('hreflang', 'en')
   })
+
+  test('Footer badge strip keeps only verified active reciprocal badges', async ({ page }) => {
+    await page.goto('/')
+    const badgeLinks = page.locator('footer .footer-badge-scroller a')
+    await expect(badgeLinks).toHaveCount(12)
+    for (const removedDomain of [
+      'saastoolsdir.com',
+      'projecthunt.me',
+      'z-image.net',
+      'yo.directory',
+      'microsaasexamples.com',
+      'indie.deals',
+      'promotebusinessdirectory.com',
+      'backlinkdirs.com',
+      'producthunt.com',
+      'submitaitools.org',
+      'justsimple.tools',
+    ]) {
+      await expect(page.locator(`footer a[href*="${removedDomain}"]`)).toHaveCount(0)
+    }
+  })
 })

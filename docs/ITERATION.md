@@ -673,6 +673,12 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-18 清理页脚 11 个无效/不传权互链徽章
+
+- 基于 2026-12-18 全量实测（逐一抓取 23 个徽章站详情页、对方 `sitemap.xml`、站内搜索、Google 索引及 GSC 外部引荐域名数据），确认页脚 `MEDIA & FEATURED IN` 徽章栏存在 6 个已彻底无外链站点（`saastoolsdir.com` 改版 404、`z-image.net`、`projecthunt.me`、`yo.directory`、`microsaasexamples.com`、`indie.deals`）、1 个垃圾/灰产目录（`promotebusinessdirectory.com`）、2 个 GSC 为 0 且未搜到收录的站点（`backlinkdirs.com`、`producthunt.com`）以及 2 个给 `nofollow`/站内 302 跳转且 GSC 为 0 的目录（`submitaitools.org`、`justsimple.tools`）。用户批准按彻底清理档执行：移除这 11 个徽章，仅保留 12 个实测存活且给 dofollow 或 GSC 确认有效引荐的徽章（`twelve.tools`、`fazier.com`、`acidtools.com`、`startupfa.me`、`toolfame.com`、`submito.net`、`saasfame.com`、`deeplaunch.io`、`findly.tools`、`goodaitools.com`、`mossai.org`、`turbo0.com`）。
+- 严格最小范围：仅修改 `src/components/Footer.jsx`（移除上述 11 个徽章配置与引用）、删除对应的 15 个不再使用的本地徽章图标文件（`public/badges/` 12 个、`public/indie-deals-logo.png` 及 `src/assets/badges/` 2 个未用副本；保留 `public/ai-dirs.html` 避免影响 `tests/pvuv-paused.spec.js`），并在 `tests/pages.spec.js` 新增页脚 12 个有效徽章回归断言。不动任何页面 SEO 标题/描述、canonical、hreflang、JSON-LD、正文文案、底部文字友链或其他组件。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build` 全部通过；243 页 HTML 静态比对确认全站 SEO 元信息零变化、全站所有页脚均精确保留 12 个有效徽章、11 个被清理域名在全站页脚零残留且 12 张徽章图在 `dist/` 均完整存在；本地预览运行 `tests/pages.spec.js`、`tests/i18n.spec.js`、`tests/pvuv-paused.spec.js` 共 19/19 零重试通过（21.5s），真实 Chrome 桌面 1440×900 与手机 390×844 核验 12 张徽章全部加载成功（0 破图、0 报错、0 横向溢出）并已目视核查双端页脚截图。
+
 ## 2026-12-18 英文首页正文最小补词（承接 pixel art generator）
 
 - 基于 2026-12-18 只读 GSC 近 90 天数据（`/`：`6,485` 点击、`269,416` 曝光、CTR `2.41%`、平均排名 `8.1`；`pixel art generator` 在 `/`：`235` 点击、`15,639` 曝光、CTR `1.50%`、排名 `8.9`；保护词 `image to pixel art` 排名 `6.3` / CTR `3.4%`、`pixel art converter` 排名 `6.0` / CTR `4.3%`）及哥飞 SEO 经验讨论，用户批准不改动首页 `title`、`meta description`、`H1`、FAQ 与其他语言页，仅在英文首页正文自然承接“基于图片生成像素画”意图，不暗示 AI 文生图。

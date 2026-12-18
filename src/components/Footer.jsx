@@ -3,29 +3,18 @@ import { Link } from 'react-router-dom';
 import LocalizedLink from '@/components/LocalizedLink';
 import { useLocaleContext } from '@/hooks/useLocaleContext';
 import { openConsentSettings } from '@/utils/consent.js';
-const aiDirsBadge = '/badges/ai-dirs-badge.svg';
 const acidToolsBadge = '/badges/acidtools-badge.png';
 const deepLaunchBadge = '/badges/deeplaunch-badge-light.svg';
 const fazierBadge = '/badges/fazier-badge.svg';
 const findlyToolsBadge = '/badges/findly-tools-badge-light.svg';
 const goodAiToolsBadge = '/badges/goodaitools-badge.png';
-const indieDealsBadge = '/badges/indie-deals-badge.svg';
-const justSimpleToolsBadge = '/badges/justsimpletools-badge.svg';
-const microSaasExamplesBadge = '/badges/microsaasexamples-badge.svg';
 const mossAiBadge = '/badges/mossai-badge.svg';
-const productHuntBadge = '/badges/product-hunt-badge.svg';
-const promoteBusinessDirectoryBadge = '/badges/promotebusinessdirectory-badge.svg';
-const projectHuntBadge = '/badges/projecthunt-badge.svg';
 const saasFameBadge = '/badges/saasfame-badge-light.svg';
-const saasToolsDirBadge = '/badges/saastoolsdir-badge.png';
-const submitAiToolsBadge = '/badges/submitaitools-badge.png';
 const submitoBadge = '/badges/submito-badge-light.svg';
 const startupFameBadge = '/badges/startupfame-badge.webp';
 const toolFameBadge = '/badges/toolfame-badge-light.svg';
 const turbo0Badge = '/badges/turbo0-badge.svg';
 const twelveToolsBadge = '/badges/twelve-tools-badge.svg';
-const yoDirectoryBadge = '/badges/yodirectory-badge.png';
-const zImageBadge = '/badges/z-image-badge.svg';
 const buildYear = typeof __BUILD_YEAR__ !== 'undefined' ? __BUILD_YEAR__ : new Date().getFullYear();
 
 const footerBadgeFallbackLabels = {
@@ -33,25 +22,14 @@ const footerBadgeFallbackLabels = {
   fazier: 'Featured on Fazier launches',
   acidTools: 'Featured on Acid Tools',
   startupFame: 'Listed on StartupFa.me',
-  projectHunt: 'Featured on projecthunt.me',
   toolFame: 'Featured on ToolFame.com',
   submito: 'Listed on Submito',
   saasFame: 'Featured on SaaSFame.com',
-  saasToolsDir: 'Featured on SaaS Tools Dir',
   deepLaunch: 'Featured on DeepLaunch.io',
-  submitAiTools: 'Featured on Submit AI Tools',
   findlyTools: 'Featured on Findly.tools',
   goodAiTools: 'Featured on Good AI Tools',
-  promoteBusinessDirectory: 'Listed on Promote Business Directory',
-  zImage: 'Listed on Z-Image',
-  yoDirectory: 'Featured on yo.directory',
-  microSaasExamples: 'Featured on Micro SaaS Examples',
   mossAi: 'Featured on MossAI Tools',
-  productHunt: 'Featured on Product Hunt',
-  justSimpleTools: 'Listed on JustSimple Tools',
   turbo0: 'Turbo0 collection badge',
-  indieDeals: 'Indie Deals directory badge',
-  aiDirs: 'AI Dirs directory badge',
 };
 
 const footerBadges = [
@@ -84,13 +62,6 @@ const footerBadges = [
     height: 54,
   },
   {
-    key: 'projectHunt',
-    href: 'https://projecthunt.me',
-    src: projectHuntBadge,
-    width: 180,
-    height: 48,
-  },
-  {
     key: 'toolFame',
     href: 'https://toolfame.com/item/pixel-art-village',
     src: toolFameBadge,
@@ -112,25 +83,11 @@ const footerBadges = [
     height: 54,
   },
   {
-    key: 'saasToolsDir',
-    href: 'https://saastoolsdir.com',
-    src: saasToolsDirBadge,
-    width: 213,
-    height: 54,
-  },
-  {
     key: 'deepLaunch',
     href: 'https://deeplaunch.io',
     src: deepLaunchBadge,
     width: 200,
     height: 54,
-  },
-  {
-    key: 'submitAiTools',
-    href: 'https://submitaitools.org',
-    src: submitAiToolsBadge,
-    width: 200,
-    height: 60,
   },
   {
     key: 'findlyTools',
@@ -147,34 +104,6 @@ const footerBadges = [
     height: 54,
   },
   {
-    key: 'promoteBusinessDirectory',
-    href: 'https://www.promotebusinessdirectory.com/',
-    src: promoteBusinessDirectoryBadge,
-    width: 240,
-    height: 54,
-  },
-  {
-    key: 'zImage',
-    href: 'https://z-image.net/',
-    src: zImageBadge,
-    width: 180,
-    height: 54,
-  },
-  {
-    key: 'yoDirectory',
-    href: 'https://yo.directory/',
-    src: yoDirectoryBadge,
-    width: 150,
-    height: 54,
-  },
-  {
-    key: 'microSaasExamples',
-    href: 'https://www.microsaasexamples.com/',
-    src: microSaasExamplesBadge,
-    width: 220,
-    height: 54,
-  },
-  {
     key: 'mossAi',
     href: 'https://mossai.org',
     src: mossAiBadge,
@@ -182,37 +111,9 @@ const footerBadges = [
     height: 54,
   },
   {
-    key: 'productHunt',
-    href: 'https://www.producthunt.com/products/pixel-art-village?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-pixel-art-village',
-    src: productHuntBadge,
-    width: 250,
-    height: 54,
-  },
-  {
-    key: 'justSimpleTools',
-    href: 'https://www.justsimple.tools',
-    src: justSimpleToolsBadge,
-    width: 150,
-    height: 44,
-  },
-  {
     key: 'turbo0',
     href: 'https://turbo0.com/item/pixel-art-village',
     src: turbo0Badge,
-    width: 180,
-    height: 54,
-  },
-  {
-    key: 'indieDeals',
-    href: 'https://indie.deals?ref=https%3A%2F%2Fpixelartvillage.org%2F',
-    src: indieDealsBadge,
-    width: 180,
-    height: 54,
-  },
-  {
-    key: 'aiDirs',
-    href: 'https://backlinkdirs.com',
-    src: aiDirsBadge,
     width: 180,
     height: 54,
   },
