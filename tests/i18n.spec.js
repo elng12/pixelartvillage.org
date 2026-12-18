@@ -91,7 +91,7 @@ test.describe('Spanish homepage runtime', () => {
 
       const footer = page.locator('footer')
       await footer.scrollIntoViewIfNeeded()
-      await expect(footer).toContainText(es.home.footer.mediaFeaturedIn)
+      await expect(footer.locator('.footer-badge-scroller')).toHaveCount(0)
       await expect(footer).not.toContainText(en.footer.mediaFeaturedIn)
       await expect(footer.locator('a[href="/converter/photo-to-sprite-converter/"]')).toHaveText(es.home.footer.links.photo2sprite)
       await expect(footer.locator('a[href="/converter/photo-to-sprite-converter/"]')).toHaveAttribute('hreflang', 'en')
@@ -116,21 +116,22 @@ test.describe('Spanish homepage runtime', () => {
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', englishHomeDescription)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.home.heroTitle)
     await expect(page.locator('footer')).toContainText(en.footer.mediaFeaturedIn)
+    await expect(page.locator('footer .footer-badge-scroller a')).toHaveCount(12)
     await expect(page.locator('footer')).not.toContainText(es.home.footer.mediaFeaturedIn)
 
     await select.selectOption('es')
     await expect(page).toHaveURL(/\/es\/$/)
+    await expect(page.locator('footer .footer-badge-scroller')).toHaveCount(0)
     await page.locator('footer a[href="/es/about/"]').click()
     await expect(page).toHaveURL(/\/es\/about\/$/)
-    await expect(page.locator('footer')).not.toContainText(es.home.footer.mediaFeaturedIn)
+    await expect(page.locator('footer .footer-badge-scroller')).toHaveCount(0)
     await expect(page.locator('footer a[href="/converter/photo-to-sprite-converter/"]')).not.toHaveText(es.home.footer.links.photo2sprite)
     await expect(page.locator('main')).not.toContainText(es.home.paletteDescription)
 
     // The existing SPA translation preloader issue is outside this homepage-only change.
     await page.goto('/es/about/')
     await expect(page.locator('html')).toHaveAttribute('lang', 'es')
-    await expect(page.locator('footer')).toContainText(es.footer.mediaFeaturedIn)
-    await expect(page.locator('footer')).not.toContainText(es.home.footer.mediaFeaturedIn)
+    await expect(page.locator('footer .footer-badge-scroller')).toHaveCount(0)
     await expect(page.locator('footer a[href="/converter/image-to-pixel-art/"]')).toHaveText(es.footer.links.generator)
     await expect(page.locator('footer a[href="/converter/photo-to-sprite-converter/"]')).toHaveText(en.footer.links.photo2sprite)
 
@@ -138,7 +139,8 @@ test.describe('Spanish homepage runtime', () => {
     await expect(page).toHaveURL(/\/es\/$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Convertidor de Imagen a Arte Píxel')
     await expect(page.locator('#faq article').last().locator('p')).toHaveText(es.home.faqFormatAnswer)
-    await expect(page.locator('footer')).toContainText(es.home.footer.mediaFeaturedIn)
+    await expect(page.locator('footer .footer-badge-scroller')).toHaveCount(0)
+    await expect(page.locator('footer a[href="/converter/photo-to-sprite-converter/"]')).toHaveText(es.home.footer.links.photo2sprite)
   })
 
   test('Spanish homepage uploads, adjusts, and downloads a transparent PNG', async ({ page }) => {

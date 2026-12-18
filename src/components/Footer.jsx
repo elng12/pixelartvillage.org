@@ -160,7 +160,7 @@ function FooterToolLink({ to, children }) {
   );
 }
 
-function Footer({ copy }) {
+function Footer({ copy, showBadges = false }) {
   const { t } = useTranslation()
   const linkLabel = (key) => copy?.links?.[key] || t(`footer.links.${key}`)
   const mediaFeaturedIn = copy?.mediaFeaturedIn || t('footer.mediaFeaturedIn')
@@ -236,55 +236,57 @@ function Footer({ copy }) {
             </div>
           </div>
 
-          <section aria-label={mediaFeaturedIn} className="mt-10 border-t border-gray-700/60 pt-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-400">
-              {mediaFeaturedIn}
-            </p>
-            <div className="relative mt-4">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-7 bg-gradient-to-r from-gray-900 via-gray-900/92 to-transparent sm:block"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-7 bg-gradient-to-l from-gray-900 via-gray-900/92 to-transparent sm:block"
-              />
-              <div className="footer-badge-scroller -mx-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
-                <ul className="flex snap-x snap-mandatory gap-3">
-                  {footerBadges.map((badge) => {
-                    const badgeLabel = copy?.badges?.[badge.key] || getSafeTranslation(
-                      t,
-                      `footer.badges.${badge.key}`,
-                      footerBadgeFallbackLabels[badge.key] || 'Pixel Art Village directory badge'
-                    );
+          {showBadges && (
+            <section aria-label={mediaFeaturedIn} className="mt-10 border-t border-gray-700/60 pt-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-blue-400">
+                {mediaFeaturedIn}
+              </p>
+              <div className="relative mt-4">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-7 bg-gradient-to-r from-gray-900 via-gray-900/92 to-transparent sm:block"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-7 bg-gradient-to-l from-gray-900 via-gray-900/92 to-transparent sm:block"
+                />
+                <div className="footer-badge-scroller -mx-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
+                  <ul className="flex snap-x snap-mandatory gap-3">
+                    {footerBadges.map((badge) => {
+                      const badgeLabel = copy?.badges?.[badge.key] || getSafeTranslation(
+                        t,
+                        `footer.badges.${badge.key}`,
+                        footerBadgeFallbackLabels[badge.key] || 'Pixel Art Village directory badge'
+                      );
 
-                    return (
-                      <li key={badge.key} className="shrink-0 snap-start">
-                        <a
-                          href={badge.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={badgeLabel}
-                          className="group flex items-center justify-center transition duration-200 hover:-translate-y-0.5"
-                        >
-                          <img
-                            src={badge.src}
-                            alt={badgeLabel}
-                            width={badge.width}
-                            height={badge.height}
-                            loading="lazy"
-                            fetchPriority="low"
-                            decoding="async"
-                            className="h-auto w-auto max-h-[54px] max-w-none object-contain opacity-95 transition duration-200 group-hover:opacity-100"
-                          />
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
+                      return (
+                        <li key={badge.key} className="shrink-0 snap-start">
+                          <a
+                            href={badge.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={badgeLabel}
+                            className="group flex items-center justify-center transition duration-200 hover:-translate-y-0.5"
+                          >
+                            <img
+                              src={badge.src}
+                              alt={badgeLabel}
+                              width={badge.width}
+                              height={badge.height}
+                              loading="lazy"
+                              fetchPriority="low"
+                              decoding="async"
+                              className="h-auto w-auto max-h-[54px] max-w-none object-contain opacity-95 transition duration-200 group-hover:opacity-100"
+                            />
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
 
           <section className="mt-10 rounded-2xl border border-gray-700/80 bg-gray-800/70 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div>

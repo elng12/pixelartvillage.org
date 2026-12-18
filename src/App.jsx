@@ -84,6 +84,7 @@ function Home() {
 function SharedLayout({ uploadedImage, setUploadedImage, currentLocale }) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  const isEnglishHome = currentLocale === CANONICAL_LOCALE && pathname === '/'
   const isSpanishHome = currentLocale === 'es' && /^\/es\/?$/.test(pathname)
   const localeValue = useMemo(
     () => ({
@@ -114,7 +115,11 @@ function SharedLayout({ uploadedImage, setUploadedImage, currentLocale }) {
         adsSettingsLabel={isSpanishHome ? t('home.adsSettingsLabel') : undefined}
       />
       <div className="bg-gray-900" style={FOOTER_SHELL_STYLE}>
-        <DeferredUi name="Footer" copy={isSpanishHome ? t('home.footer', { returnObjects: true }) : undefined} />
+        <DeferredUi
+          name="Footer"
+          copy={isSpanishHome ? t('home.footer', { returnObjects: true }) : undefined}
+          showBadges={isEnglishHome}
+        />
       </div>
     </LocaleProvider>
   )

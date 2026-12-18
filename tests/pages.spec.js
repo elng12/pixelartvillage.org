@@ -90,24 +90,37 @@ test.describe('Static pages visibility', () => {
     await expect(footer.locator('a[href="/converter/jpg-to-pixel-art/"]')).toHaveAttribute('hreflang', 'en')
   })
 
-  test('Footer badge strip keeps only verified active reciprocal badges', async ({ page }) => {
+  test('Footer badge strip renders only on English homepage with exact verified badges', async ({ page }) => {
+    const expectedHrefs = [
+      'https://twelve.tools',
+      'https://fazier.com/launches/pixelartvillage.org',
+      'https://acidtools.com',
+      'https://startupfa.me/s/pixel-art-village?utm_source=pixelartvillage.org',
+      'https://toolfame.com/item/pixel-art-village',
+      'https://submito.net',
+      'https://saasfame.com/item/pixel-art-village',
+      'https://deeplaunch.io',
+      'https://findly.tools/pixel-art-village?utm_source=pixel-art-village',
+      'https://goodaitools.com',
+      'https://mossai.org',
+      'https://turbo0.com/item/pixel-art-village',
+    ]
     await page.goto('/')
     const badgeLinks = page.locator('footer .footer-badge-scroller a')
-    await expect(badgeLinks).toHaveCount(12)
-    for (const removedDomain of [
-      'saastoolsdir.com',
-      'projecthunt.me',
-      'z-image.net',
-      'yo.directory',
-      'microsaasexamples.com',
-      'indie.deals',
-      'promotebusinessdirectory.com',
-      'backlinkdirs.com',
-      'producthunt.com',
-      'submitaitools.org',
-      'justsimple.tools',
-    ]) {
-      await expect(page.locator(`footer a[href*="${removedDomain}"]`)).toHaveCount(0)
+    await expect(badgeLinks).toHaveCount(expectedHrefs.length)
+    const actualHrefs = await badgeLinks.evaluateAll((els) => els.map((el) => el.getAttribute('href')))
+    expect(actualHrefs).toEqual(expectedHrefs)
+
+    const scroller = page.locator('footer .footer-badge-scroller')
+    await scroller.scrollIntoViewIfNeeded()
+    await scroller.evaluate((el) => { el.scrollLeft = el.scrollWidth })
+    await expect.poll(async () => scroller.locator('img').evaluateAll((imgs) =>
+      imgs.every((img) => img.complete && img.naturalWidth > 0)
+    )).toBe(true)
+
+    for (const route of ['/de/', '/contact/', '/converter/photo-to-pixel-art/']) {
+      await page.goto(route)
+      await expect(page.locator('footer .footer-badge-scroller')).toHaveCount(0)
     }
   })
 })

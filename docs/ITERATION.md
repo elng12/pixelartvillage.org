@@ -673,6 +673,12 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-18 页脚互链徽章收拢至仅英文首页并清理双模型复查遗留
+
+- 基于双模型盲审（Gemini 独立只读审查官 + Codex 审查官）共识与用户批准方案 A：将保留的 12 个有效目录徽章从全站 243 页共享页脚收拢至**仅英文首页 `/`** 展示，将全站出站徽章链接从 2,916 条降至 12 条，既兼容目录站对首页的自动互链校验，又避免 241 个内页/多语言页/文章页页脚持续对外导权；同时一并清理双模型查出的 4 项小遗留。
+- 严格最小范围：修改 `src/App.jsx` 与 `src/components/Footer.jsx`（新增 `showBadges={isEnglishHome}`，默认 `false`）；清理 `public/_headers` 中 `img-src` 残留的 `https://img.turbo0.com` 与 `https://indie.deals`；删除 `public/ai-dirs.html`、`public/toolfame-badge-dark.svg` 及 `src/assets/badges/` 剩余 4 个未引用重复副本；同步更新 `tests/pvuv-paused.spec.js`、`tests/i18n.spec.js` 并强化 `tests/pages.spec.js`（校验 `/` 精确 12 个白名单徽章链接与图片加载、`/de/` 与 `/contact/` 及 `/converter/photo-to-pixel-art/` 零徽章）。不动任何 SEO 标题/描述、canonical、hreflang、JSON-LD、正文文案或底部文字友链。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build` 全部通过；全站 242 页 HTML 静态核查确认全站 SEO 元信息零变化、仅 `index.html` 1 页含 12 个徽章、其余 241 页全部 0 徽章，`ai-dirs.html` 与 `toolfame-badge-dark.svg` 及 2 个废弃 CSP 域名均已清零；本地预览运行 `tests/csp.spec.js`、`tests/i18n.spec.js`、`tests/pages.spec.js`、`tests/pvuv-paused.spec.js` 共 21/21 零重试通过（14.0s），已目视核查无徽章的 `/de/` 页脚截图排版自然、零溢出、零报错。
+
 ## 2026-12-18 清理页脚 11 个无效/不传权互链徽章
 
 - 基于 2026-12-18 全量实测（逐一抓取 23 个徽章站详情页、对方 `sitemap.xml`、站内搜索、Google 索引及 GSC 外部引荐域名数据），确认页脚 `MEDIA & FEATURED IN` 徽章栏存在 6 个已彻底无外链站点（`saastoolsdir.com` 改版 404、`z-image.net`、`projecthunt.me`、`yo.directory`、`microsaasexamples.com`、`indie.deals`）、1 个垃圾/灰产目录（`promotebusinessdirectory.com`）、2 个 GSC 为 0 且未搜到收录的站点（`backlinkdirs.com`、`producthunt.com`）以及 2 个给 `nofollow`/站内 302 跳转且 GSC 为 0 的目录（`submitaitools.org`、`justsimple.tools`）。用户批准按彻底清理档执行：移除这 11 个徽章，仅保留 12 个实测存活且给 dofollow 或 GSC 确认有效引荐的徽章（`twelve.tools`、`fazier.com`、`acidtools.com`、`startupfa.me`、`toolfame.com`、`submito.net`、`saasfame.com`、`deeplaunch.io`、`findly.tools`、`goodaitools.com`、`mossai.org`、`turbo0.com`）。

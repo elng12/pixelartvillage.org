@@ -18,7 +18,7 @@ test('paused PVUV clears old identifiers without resetting consent or unrelated 
     sessionStorage.setItem('editor-test-state', 'keep')
   }, { origin })
 
-  for (const pathname of ['/', '/turbo0.html', '/ai-dirs.html']) {
+  for (const pathname of ['/', '/turbo0.html']) {
     await context.addCookies([
       ...PVUV_COOKIES.map((name) => ({ name, value: 'old-identifier', url: origin + '/' })),
       { name: 'editor_preference', value: 'keep', url: origin + '/' },
