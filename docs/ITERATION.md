@@ -673,6 +673,13 @@ Node 20.19.0、VITE_E2E=0、VITE_ENABLE_ANALYTICS=0 下最终 build（含 SEO、
 这个文件是 `pixel-art-v2` 的长期优化记录。
 以后每次改 SEO、converter 页面、工具 UI、构建脚本、sitemap、Blog、外链或部署，都要在这里留下记录。
 
+## 2026-12-18 英文首页正文最小补词（承接 pixel art generator）
+
+- 基于 2026-12-18 只读 GSC 近 90 天数据（`/`：`6,485` 点击、`269,416` 曝光、CTR `2.41%`、平均排名 `8.1`；`pixel art generator` 在 `/`：`235` 点击、`15,639` 曝光、CTR `1.50%`、排名 `8.9`；保护词 `image to pixel art` 排名 `6.3` / CTR `3.4%`、`pixel art converter` 排名 `6.0` / CTR `4.3%`）及哥飞 SEO 经验讨论，用户批准不改动首页 `title`、`meta description`、`H1`、FAQ 与其他语言页，仅在英文首页正文自然承接“基于图片生成像素画”意图，不暗示 AI 文生图。
+- 严格最小范围：核实源码后避开会被 8 个非英文首页回退读取的 `home.heroSubtitle*` 及会被 7 个英文 converter 子页回退读取的 `faq.items`，仅修改 `public/locales/en/translation.json` 中的 `wplace.desc` 与 `features.desc` 共 2 句，并同步构建产物副本 `src/locales/en.json`；保留原有 `image to pixel art` 与 `pixel art converter` 措辞，不动 `title`（48 字符）、`meta description`（153 字符）、`H1`、`canonical`、`hreflang`、`JSON-LD`、其他语言页及任何 converter 子页。
+- 精确发布候选验证：Node 20.19.0 完整 `lint`、`typecheck` 与生产式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build`（含 `seo:ownership`、`seo-check`、`verify:dist`、`verify-cache-redirects`）全部通过；243 页静态 HTML 比对确认全站 `<head>`（SEO/meta/canonical/hreflang/JSON-LD）零变化，可见 DOM 仅 `index.html` 1 页变化（两句新文案命中、旧句清零）；本地预览运行 `tests/home-image-limits.spec.js`、`tests/pages.spec.js`、`tests/upload-readiness.spec.js` 共 31/31 零重试通过（50.0s），系统 Chrome 桌面 1440×900 与手机 390×844 访问 `/` 均 HTTP 200、零脚本错误、零横向溢出。
+- 后续复查：确认重抓后观察 4–6 周，按国家/设备对比 `/` 的 `pixel art generator`、`image to pixel art`、`pixel art converter` 与总点击；若原词和总点击连续两周异常下滑且未改语言页无同向下滑，则先回退。
+
 ## 2026-12-14 非英非俄页脚 12 条转换器链接改为英文直链
 
 - 基于 Codex 双模型只读审查与线上源码实证：所有 12 个转换器页均只有英文预渲染版本，`public/_redirects:17-33` 会把所有 `/<lang>/converter/*` 301 重定向到 `/converter/:splat`；但 `src/components/Footer.jsx` 中的 `FooterToolLink` 此前只对俄语做了直链处理，导致其余 16 种非英文语言的页脚 12 条转换器链接全部生成带语言前缀的 301 中转地址。

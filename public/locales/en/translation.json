@@ -305,7 +305,7 @@
   },
   "wplace": {
     "title": "Why creators use Pixel Art Village",
-    "desc": "Pixel Art Village makes the core image to pixel art workflow simple: upload an image, tune the look, and export a clean image result without leaving the browser. Pixel Art Village keeps every image step in one place.",
+    "desc": "Pixel Art Village works as an image-based pixel art generator and keeps the core image to pixel art workflow simple: upload an image, tune the look, and export a clean result without leaving the browser.",
     "features": {
       "free": {
         "title": "100% Free",
@@ -327,7 +327,7 @@
   },
   "features": {
     "title": "Pixel Art Converter Controls",
-    "desc": "This image to pixel art converter lets you control how your image looks with palette, pixel size, dithering, and cleanup settings before you export.",
+    "desc": "This image to pixel art converter lets you generate pixel art from your image with direct control over palette, pixel size, dithering, and cleanup settings before you export.",
     "palette": {
       "title": "Custom palette",
       "desc": "Switch between built-in palettes or create your own to match a retro system, a game project, or an image style."
