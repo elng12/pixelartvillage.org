@@ -10,6 +10,7 @@ import { useLocaleContext } from '@/hooks/useLocaleContext'
 import LocalizedLink from '@/components/LocalizedLink'
 
 const Editor = lazy(() => import('@/components/Editor'))
+const GifToSpriteSheetTool = lazy(() => import('@/components/GifToSpriteSheetTool'))
 
 function buildFaqJsonLd(items = []) {
   const faqItems = Array.isArray(items)
@@ -647,6 +648,7 @@ export default function PseoPage() {
 
   const canonical = `https://pixelartvillage.org${buildPath(`/converter/${page.slug}/`)}`
   const isPrimaryConverter = page.slug === 'image-to-pixel-art'
+  const isGifSpriteSheet = page.slug === 'gif-to-sprite-sheet'
   const isEnglishPhotoConverter = page.slug === 'photo-to-pixel-art' && (currentLocale || 'en') === 'en'
   const fixedOutputMatch = String(page.toolConfig?.preset || '').match(/^(16|32)x\1$/)
   const fixedOutput = fixedOutputMatch
@@ -657,7 +659,7 @@ export default function PseoPage() {
   // instead of the compact H1 plus tool H2 layout: the intro paragraphs move into the content sections below the
   // tool (under detailsHeading) and topCallout is not rendered. Pages without heroSubtitle keep the compact layout.
   const isEnglishHeroConverter = Boolean(page.heroSubtitle) && (currentLocale || 'en') === 'en'
-    && !isPrimaryConverter && !isSpriteConverter && !isEnglishPhotoConverter && !isEnglishFixedOutputConverter
+    && !isPrimaryConverter && !isSpriteConverter && !isEnglishPhotoConverter && !isEnglishFixedOutputConverter && !isGifSpriteSheet
   const defaultRelatedPages = pages
     .filter((entry) => entry.slug !== page.slug)
     .sort((a, b) => Number(b.slug === 'image-to-pixel-art') - Number(a.slug === 'image-to-pixel-art'))
@@ -762,7 +764,11 @@ export default function PseoPage() {
         ]}
       />
 
-      {isPrimaryConverter ? (
+      {isGifSpriteSheet ? (
+        <Suspense fallback={null}>
+          <GifToSpriteSheetTool h1={page.h1} heroSubtitle={page.heroSubtitle} />
+        </Suspense>
+      ) : isPrimaryConverter ? (
         <Fragment>
           <ToolSection
             onImageUpload={setUploadedImage}

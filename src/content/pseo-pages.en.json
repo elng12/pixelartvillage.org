@@ -383,8 +383,20 @@
       "title": "A sunflower photo, converted",
       "description": "The flower stays recognizable while the fine seed and leaf textures become blocks. This example keeps the photo's colors rather than forcing them into a fixed palette.",
       "images": [
-        { "label": "Source photo", "src": "/photo-sunflower-source.jpg", "alt": "Yellow sunflower with a dark center and green leaves in a camera photograph", "width": 960, "height": 762 },
-        { "label": "Downloaded PNG", "src": "/photo-sunflower-pixel12.png", "alt": "The same sunflower converted into an 80 by 63 pixel grid", "width": 80, "height": 63 }
+        {
+          "label": "Source photo",
+          "src": "/photo-sunflower-source.jpg",
+          "alt": "Yellow sunflower with a dark center and green leaves in a camera photograph",
+          "width": 960,
+          "height": 762
+        },
+        {
+          "label": "Downloaded PNG",
+          "src": "/photo-sunflower-pixel12.png",
+          "alt": "The same sunflower converted into an 80 by 63 pixel grid",
+          "width": 80,
+          "height": 63
+        }
       ],
       "settings": "Actual conversion: Pixel Size 12; Palette None; dithering off; Brightness, Contrast, and Saturation all 0. No crop or background removal.",
       "exportNote": "Export: PNG, Pixel size, grid off. The 80 x 63 result is shown enlarged here without smoothing; preview zoom does not change the downloaded dimensions.",
@@ -873,6 +885,92 @@
         {
           "question": "Are uploaded images sent to a server?",
           "answer": "No. The conversion and export run in your browser. Supported PNG, JPG, GIF, and WEBP uploads are limited to 10MB."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gif-to-sprite-sheet",
+    "title": "GIF to Sprite Sheet Converter — Free | Pixel Art Village",
+    "metaDescription": "Convert animated GIF to sprite sheet PNG online for free. Extract every frame in your browser, customize grid columns and padding, and export PNG plus JSON.",
+    "h1": "GIF to Sprite Sheet Converter",
+    "heroSubtitle": "Split any animated GIF into an aligned transparent PNG sprite sheet and TexturePacker JSON atlas right in your browser—100% free, zero uploads.",
+    "seo": {
+      "primaryKeyword": "gif to sprite sheet",
+      "intent": "Split an animated GIF into an aligned PNG sprite sheet grid and JSON atlas",
+      "ownerPath": "/converter/gif-to-sprite-sheet/"
+    },
+    "intro": [
+      "Use this free GIF to sprite sheet converter to unpack every animation frame from a GIF and arrange it into a clean PNG grid, horizontal strip, or vertical strip ready for 2D game engines.",
+      "All frame decoding and packing runs locally inside your browser with crisp nearest-neighbor scaling so pixel art never blurs, and you can toggle individual frames off, add spacing padding, and export both PNG and JSON in one click."
+    ],
+    "detailsHeading": "How the GIF to Sprite Sheet Converter Works",
+    "contentSections": [
+      {
+        "title": "Why unpack an animated GIF into a sprite sheet?",
+        "body": [
+          "Game engines like Unity, Godot, Phaser, PixiJS, and GameMaker do not play raw GIF files efficiently during runtime. Instead, they load one combined PNG sprite sheet texture and step through uniform cells each frame.",
+          "Converting your animated GIF into a uniform grid PNG keeps draw calls low, preserves sharp pixel edges, and lets you remove redundant or duplicate frames before importing."
+        ],
+        "items": [
+          {
+            "title": "Grid, Horizontal, or Vertical",
+            "description": "Switch between auto-balanced rows and columns, a single horizontal strip, or a vertical strip with optional pixel padding."
+          },
+          {
+            "title": "Crisp Pixel-Art Scaling",
+            "description": "Keep original frame dimensions or resize every cell to 64x64, 128x128, or 256x256 using nearest-neighbor rendering."
+          },
+          {
+            "title": "PNG + TexturePacker JSON",
+            "description": "Download a transparent PNG grid for Unity, Godot, and GameMaker, plus a standard JSON atlas for Phaser 3 and PixiJS."
+          }
+        ]
+      },
+      {
+        "title": "Importing your sprite sheet into game engines",
+        "body": [
+          "In Unity, set Texture Type to Sprite (2D and UI), Sprite Mode to Multiple, and open Sprite Editor -> Slice -> Grid by Cell Size using the frame size shown in the preview.",
+          "In Godot, open an AnimatedSprite2D SpriteFrames resource, click Add Frames from Sprite Sheet, and enter the exact Columns and Rows count displayed above the output canvas. In Phaser 3 or PixiJS, load the PNG and downloaded Atlas JSON together."
+        ]
+      }
+    ],
+    "howItWorks": {
+      "title": "Convert GIF to Sprite Sheet in 3 Steps",
+      "description": "Unpack frames, customize your grid layout, and download game-ready assets without uploading files to any server.",
+      "steps": [
+        {
+          "title": "1. Drop or choose a GIF",
+          "description": "Upload any animated GIF from your device (or click Try Sample Knight Walk GIF) to decode all frames locally in your browser."
+        },
+        {
+          "title": "2. Customize grid & skip frames",
+          "description": "Pick Grid, Horizontal Strip, or Vertical Strip, adjust columns, padding, or frame size, and click frame numbers to hide unwanted frames."
+        },
+        {
+          "title": "3. Export PNG sheet & Atlas JSON",
+          "description": "Preview the live loop speed, then click Download PNG Sprite Sheet and Download Atlas JSON for your 2D game engine."
+        }
+      ]
+    },
+    "faq": {
+      "title": "GIF to Sprite Sheet FAQ",
+      "items": [
+        {
+          "question": "Does this GIF to sprite sheet converter upload my files to a server?",
+          "answer": "No. Frame decoding, grid packing, and PNG/JSON exports run 100% locally inside your web browser, so your game assets stay private and finish instantly."
+        },
+        {
+          "question": "How do I remove duplicate or extra frames from my GIF?",
+          "answer": "Use the Frame Step selector to keep every 2nd or 3rd frame, or click any individual frame badge (#1, #2, etc.) below the output sheet to toggle it out before downloading."
+        },
+        {
+          "question": "Which game engines can use the exported sprite sheet?",
+          "answer": "The transparent PNG grid imports directly into Unity Sprite Editor, Godot AnimatedSprite2D, and GameMaker. The optional TexturePacker Atlas JSON loads directly in Phaser 3 and PixiJS."
+        },
+        {
+          "question": "Can I turn a static character image into a walking sprite sheet?",
+          "answer": "This free tool unpacks existing animated GIFs. If you only have a single static character image, use our sister tool SpriteVillage AI (sprite.pixelartvillage.org) to generate looping walk, run, idle, jump, and attack animations automatically."
         }
       ]
     }

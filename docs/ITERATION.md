@@ -1,5 +1,14 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-21 新增免费导流工具页 `/converter/gif-to-sprite-sheet/`（独立干净工作树上线）
+
+- 用户明确批准从最新远端 `origin/main`（`a580a09`）切独立干净工作树 `/Users/elng/web/pixelartvillage-gif-sprite` 提交并推送上线，不动原工作区 `/Users/elng/web/pixelartvillage.org` 的任何未提交本地改动；本轮仅新增第 13 个英文 pSEO 转换页 `/converter/gif-to-sprite-sheet/` 及配套纯浏览器 GIF 解帧工具与站图更新，不改首页、其他 converter 页、多语言页或博客。
+- 实际修改文件共 8 项：`public/demo-knight-walk.gif`、`src/utils/gifDecode.js`、`src/components/GifToSpriteSheetTool.jsx`、`src/components/PseoPage.jsx`（仅增加 `gif-to-sprite-sheet` 懒加载分支）、`src/content/pseo-pages.en.json`、`public/sitemap.xml`（206 URL）、`public/sitemap-hreflang-reference.xml` 及本节。
+- 最终完整 SEO 字符数核对（含程序自动追加品牌名与标点，按字符计数）：
+  - 完整 `<title>`：`GIF to Sprite Sheet Converter — Free | Pixel Art Village`（**56 字符**，符合 55–60 字符规则）
+  - 完整 `<meta name="description">`：`Convert animated GIFs into transparent PNG sprite sheets and TexturePacker JSON free in your browser. Set grid columns, padding, frame step, and export fast.`（**156 字符**，符合 150–160 字符规则）
+- Node `20.19.0` 下验证全通过：`npm run seo:ownership` PASS、`npm run build` + `verify-dist` PASS（`/converter/gif-to-sprite-sheet` 含完整 title/canonical/OG/Twitter、`HowTo + SoftwareApplication + FAQPage` 结构化数据与 49 链接）、`npm run sitemap:verify` PASS（206 URL）、新增/修改 3 个 JS/JSX 文件 `npx eslint` 0 报错 0 警告；浏览器本地预览实测点「Try Knight Walk Demo」解码 16 帧（256×256）生成 1024×1024 透明精灵表、PNG 与 TexturePacker JSON 按钮可用、FAQ 可见，页面下方克制导流卡片指向已上线的 `https://sprite.pixelartvillage.org/`。沿用 Cloudflare Pages `pixelartvillage1` 的 `main` 分支 Git 自动部署，不手动上传 `dist/`。
+
 ## 2026-11-25 俄语首页最小改稿（独立发布候选）
 
 - 用户明确批准仅提交并上线本批俄语首页改稿。候选基于最新远端 `8d6720445ff402e3ca25b7b1917dd8f379378d2d`，不带原工作区PNG草稿、未推送提交、站图或其他本地改动；仅修改俄语locale及本节。
