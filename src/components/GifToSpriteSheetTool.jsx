@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { decodeAnimatedGif } from '@/utils/gifDecode'
 
+const MAX_SHEET_SIDE = 8192
+const MAX_SHEET_PIXELS = 64_000_000
+
 const CHECKER_BG_STYLE = {
   backgroundColor: '#ffffff',
   backgroundImage:
@@ -70,7 +73,9 @@ export default function GifToSpriteSheetTool({ h1, heroSubtitle }) {
     const pad = Math.max(0, Number(padding) || 0)
     const sheetW = cols * cellDims.w + Math.max(0, cols - 1) * pad
     const sheetH = rows * cellDims.h + Math.max(0, rows - 1) * pad
-    return { cols, rows, sheetW, sheetH }
+    const tooLarge =
+      sheetW > MAX_SHEET_SIDE || sheetH > MAX_SHEET_SIDE || sheetW * sheetH > MAX_SHEET_PIXELS
+    return { cols, rows, sheetW, sheetH, tooLarge }
   }, [activeFrames.length, cellDims, columns, layoutMode, padding])
 
   const loadGifArrayBuffer = useCallback(async (buffer, name) => {
@@ -136,6 +141,11 @@ export default function GifToSpriteSheetTool({ h1, heroSubtitle }) {
   useEffect(() => {
     const canvas = sheetCanvasRef.current
     if (!canvas || !activeFrames.length || !gridMetrics.sheetW || !gridMetrics.sheetH) return
+    if (gridMetrics.tooLarge) {
+      canvas.width = 0
+      canvas.height = 0
+      return
+    }
     canvas.width = gridMetrics.sheetW
     canvas.height = gridMetrics.sheetH
     const ctx = canvas.getContext('2d')
@@ -184,7 +194,7 @@ export default function GifToSpriteSheetTool({ h1, heroSubtitle }) {
 
   const handleDownloadPng = () => {
     const canvas = sheetCanvasRef.current
-    if (!canvas || !activeFrames.length) return
+    if (!canvas || !activeFrames.length || gridMetrics.tooLarge) return
     canvas.toBlob((blob) => {
       if (!blob) return
       triggerBlobDownload(blob, `${sourceName || 'gif'}-sprite-sheet.png`)
@@ -192,7 +202,7 @@ export default function GifToSpriteSheetTool({ h1, heroSubtitle }) {
   }
 
   const handleDownloadJson = () => {
-    if (!activeFrames.length || !gridMetrics.sheetW) return
+    if (!activeFrames.length || !gridMetrics.sheetW || gridMetrics.tooLarge) return
     const pad = Math.max(0, Number(padding) || 0)
     const baseName = sourceName || 'gif'
     const atlas = {
@@ -456,7 +466,7 @@ export default function GifToSpriteSheetTool({ h1, heroSubtitle }) {
                         type="button"
                         data-testid="gif-dl-png"
                         onClick={handleDownloadPng}
-                        disabled={!activeFrames.length}
+                        disabled={!activeFrames.length || gridMetrics.tooLarge}
                         className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50"
                       >
                         Download PNG Sprite Sheet
@@ -465,13 +475,18 @@ export default function GifToSpriteSheetTool({ h1, heroSubtitle }) {
                         type="button"
                         data-testid="gif-dl-json"
                         onClick={handleDownloadJson}
-                        disabled={!activeFrames.length}
+                        disabled={!activeFrames.length || gridMetrics.tooLarge}
                         className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-50 disabled:opacity-50"
                       >
                         Download Atlas JSON
                       </button>
                     </div>
                   </div>
+                  {gridMetrics.tooLarge ? (
+                    <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                      Sprite sheet size ({gridMetrics.sheetW}x{gridMetrics.sheetH} px) exceeds the safe browser canvas limit ({MAX_SHEET_SIDE} px max side). Reduce Cell Size, increase Frame Step, or switch to Grid layout.
+                    </div>
+                  ) : null}
                   <div
                     className={`mt-3 overflow-auto rounded-lg border border-gray-200 p-3 ${
                       previewBg === 'dark' ? 'bg-gray-900' : previewBg === 'light' ? 'bg-white' : ''

@@ -8,9 +8,9 @@ import FaqSection from '@/components/FaqSection'
 import { useLocalizedContent } from '@/hooks/useLocalizedContent'
 import { useLocaleContext } from '@/hooks/useLocaleContext'
 import LocalizedLink from '@/components/LocalizedLink'
+import GifToSpriteSheetTool from '@/components/GifToSpriteSheetTool'
 
 const Editor = lazy(() => import('@/components/Editor'))
-const GifToSpriteSheetTool = lazy(() => import('@/components/GifToSpriteSheetTool'))
 
 function buildFaqJsonLd(items = []) {
   const faqItems = Array.isArray(items)
@@ -765,9 +765,7 @@ export default function PseoPage() {
       />
 
       {isGifSpriteSheet ? (
-        <Suspense fallback={null}>
-          <GifToSpriteSheetTool h1={page.h1} heroSubtitle={page.heroSubtitle} />
-        </Suspense>
+        <GifToSpriteSheetTool h1={page.h1} heroSubtitle={page.heroSubtitle} />
       ) : isPrimaryConverter ? (
         <Fragment>
           <ToolSection

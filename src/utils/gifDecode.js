@@ -2,6 +2,31 @@
 // 1. Uses native WebCodecs ImageDecoder when available (Chrome, Edge, Safari 17.4+)
 // 2. Falls back to a self-contained GIF89a LZW + disposal decoder for Firefox / older browsers
 
+export const MAX_GIF_FRAMES = 240
+export const MAX_GIF_DIM = 4096
+export const MAX_TOTAL_DECODED_PIXELS = 64_000_000
+
+function assertGifBudget(width, height, frameCount) {
+  if (!width || !height) {
+    throw new Error('Invalid GIF dimensions')
+  }
+  if (width > MAX_GIF_DIM || height > MAX_GIF_DIM) {
+    throw new Error(
+      `GIF dimensions (${width}x${height} px) exceed the ${MAX_GIF_DIM} px per-side browser limit. Please resize it first.`
+    )
+  }
+  if (frameCount > MAX_GIF_FRAMES) {
+    throw new Error(
+      `This GIF has ${frameCount} frames (maximum ${MAX_GIF_FRAMES}). Please trim it to ${MAX_GIF_FRAMES} frames or fewer before converting.`
+    )
+  }
+  if (width * height * frameCount > MAX_TOTAL_DECODED_PIXELS) {
+    throw new Error(
+      `This GIF (${width}x${height} px, ${frameCount} frames) exceeds the browser memory budget. Please resize it or use fewer frames.`
+    )
+  }
+}
+
 function createCanvas(width, height) {
   const canvas = document.createElement('canvas')
   canvas.width = width
@@ -14,7 +39,12 @@ async function decodeWithImageDecoder(buffer) {
   try {
     await decoder.tracks.ready
     const track = decoder.tracks.selectedTrack
-    const count = Math.min(Math.max(track?.frameCount || 1, 1), 240)
+    const count = Math.max(track?.frameCount || 1, 1)
+    if (count > MAX_GIF_FRAMES) {
+      throw new Error(
+        `This GIF has ${count} frames (maximum ${MAX_GIF_FRAMES}). Please trim it to ${MAX_GIF_FRAMES} frames or fewer before converting.`
+      )
+    }
     const frames = []
     let width = 0
     let height = 0
@@ -25,6 +55,7 @@ async function decodeWithImageDecoder(buffer) {
         if (!width || !height) {
           width = image.displayWidth || image.codedWidth
           height = image.displayHeight || image.codedHeight
+          assertGifBudget(width, height, count)
         }
         const canvas = createCanvas(width, height)
         const ctx = canvas.getContext('2d')
@@ -159,12 +190,14 @@ function decodeGif89aFallback(buffer) {
     return merged
   }
 
+  assertGifBudget(width, height, 1)
+
   const stage = createCanvas(width, height)
   const stageCtx = stage.getContext('2d')
   const frames = []
   let gce = { disposal: 0, delayMs: 100, transparentIndex: -1 }
 
-  while (pos < bytes.length && frames.length < 240) {
+  while (pos < bytes.length) {
     const introducer = bytes[pos++]
     if (introducer === 0x3b) break // Trailer
 
@@ -189,6 +222,7 @@ function decodeGif89aFallback(buffer) {
     }
 
     if (introducer === 0x2c) {
+      assertGifBudget(width, height, frames.length + 1)
       const left = bytes[pos] | (bytes[pos + 1] << 8)
       const top = bytes[pos + 2] | (bytes[pos + 3] << 8)
       const fw = bytes[pos + 4] | (bytes[pos + 5] << 8)
@@ -275,7 +309,10 @@ export async function decodeAnimatedGif(buffer) {
       if (supported) {
         return await decodeWithImageDecoder(buffer)
       }
-    } catch {
+    } catch (err) {
+      if (err && /maximum \d+|memory budget|per-side browser limit/i.test(err.message || '')) {
+        throw err
+      }
       // Fall back to pure JS decoder cleanly
     }
   }
