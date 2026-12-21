@@ -873,6 +873,27 @@ export default function PseoPage() {
           <div className="mx-auto max-w-3xl px-4 mt-4">
             <SpritePreviewStrip intro={introParas[0]} />
           </div>
+          {currentLocale === 'en' ? (
+            <div className="mx-auto max-w-3xl px-4 mt-5 mb-2" data-testid="spritevillage-bridge-cta">
+              <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-sm font-semibold text-gray-900">
+                    Need walk, idle, jump, or attack loops for your sprite?
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-gray-700">
+                    Turn one 2D sprite into a looping transparent PNG sprite sheet, Atlas JSON, and GIF with SpriteVillage — 1 free animation on sign-in, no subscription.
+                  </p>
+                </div>
+                <a
+                  href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=photo_to_sprite"
+                  rel="noopener"
+                  className="shrink-0 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
+                >
+                  Animate Sprite with AI &rarr;
+                </a>
+              </div>
+            </div>
+          ) : null}
         </Fragment>
       ) : isEnglishFixedOutputConverter ? (
         <Fragment>
@@ -941,6 +962,35 @@ export default function PseoPage() {
           ) : null}
         </Fragment>
       )}
+      {currentLocale === 'en' && page.slug === 'gif-to-pixel-art' ? (
+        <div className="mx-auto max-w-3xl px-4 mt-5 mb-2" data-testid="spritevillage-bridge-cta">
+          <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-semibold text-gray-900">
+                Building a 2D game sprite sheet from GIFs or static art?
+              </p>
+              <p className="mt-1 text-xs leading-5 text-gray-700">
+                Unpack any GIF into a transparent PNG grid for free, or animate a single static character into looping walk &amp; attack sprite sheets with SpriteVillage.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <LocalizedLink
+                to="/converter/gif-to-sprite-sheet/"
+                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50"
+              >
+                GIF to Sprite Sheet (Free)
+              </LocalizedLink>
+              <a
+                href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=gif_to_pixel"
+                rel="noopener"
+                className="rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
+              >
+                Try AI Sprite Generator &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {isEnglishPhotoConverter ? (
         <Fragment>
           <PhotoContentSections sections={page.contentSections} />

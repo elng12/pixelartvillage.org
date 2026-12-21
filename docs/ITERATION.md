@@ -1,5 +1,11 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-21 双高流量转换页挂接 SpriteVillage 与免费 GIF 精灵表导流卡
+
+- 用户明确批准按顺序执行上线后增长第 1 步：仅在英文 `/converter/photo-to-sprite-converter/` 与 `/converter/gif-to-pixel-art/` 工具区下方新增一张克制的导流卡片（不改动任一页面的 Title、Meta Description、H1、Canonical、FAQ、多语言页或工具逻辑）。
+- `/converter/photo-to-sprite-converter/` 卡片指向 `https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=photo_to_sprite`；`/converter/gif-to-pixel-art/` 卡片同时提供站内免费页 `/converter/gif-to-sprite-sheet/` 与付费站 `https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=gif_to_pixel` 双入口。
+- 仅修改 `src/components/PseoPage.jsx` 与本节，Node `20.19.0` 完整 `eslint`、`build`、`verify-dist`、`sitemap:verify` 及预渲染 HTML 验收通过后推送 `origin/main`。
+
 ## 2026-12-21 新增免费导流工具页 `/converter/gif-to-sprite-sheet/`（独立干净工作树上线）
 
 - 用户明确批准从最新远端 `origin/main`（`a580a09`）切独立干净工作树 `/Users/elng/web/pixelartvillage-gif-sprite` 提交并推送上线，不动原工作区 `/Users/elng/web/pixelartvillage.org` 的任何未提交本地改动；本轮仅新增第 13 个英文 pSEO 转换页 `/converter/gif-to-sprite-sheet/` 及配套纯浏览器 GIF 解帧工具与站图更新，不改首页、其他 converter 页、多语言页或博客。
