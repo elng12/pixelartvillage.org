@@ -970,7 +970,9 @@
         },
         {
           "question": "Can I turn a static character image into a walking sprite sheet?",
-          "answer": "This free tool unpacks existing animated GIFs. If you only have a single static character image, use our sister tool SpriteVillage AI (sprite.pixelartvillage.org) to generate looping walk, run, idle, jump, and attack animations automatically."
+          "answer": "This free tool unpacks existing animated GIFs. If you only have a single static character image, use our sister tool SpriteVillage AI (sprite.pixelartvillage.org) to generate looping walk, run, idle, jump, and attack animations automatically.",
+          "linkUrl": "https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=gif_to_sprite_faq",
+          "linkLabel": "Open SpriteVillage AI →"
         }
       ]
     }

@@ -3,11 +3,13 @@ import { useLocation } from 'react-router-dom';
 import Avatar from './Avatar';
 import { useTranslation } from 'react-i18next';
 import LocalizedLink from '@/components/LocalizedLink';
+import { useLocaleContext } from '@/hooks/useLocaleContext';
 import LanguageSwitcherBalanced from './LanguageSwitcherBalanced';
 import { FEEDBACK_FORM_URL } from '@/utils/site-links';
 
 function Header() {
   const { t } = useTranslation()
+  const { currentLocale } = useLocaleContext()
   const [current, setCurrent] = useState('tool');
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -79,7 +81,7 @@ function Header() {
                 </svg>
               )}
             </button>
-            <nav className="hidden md:flex items-center gap-4 lg:gap-6 order-1" aria-label={t('header.mainNav')}>
+            <nav className="hidden md:flex items-center gap-3 lg:gap-5 order-1" aria-label={t('header.mainNav')}>
               <LocalizedLink
                 to="/#tool"
                 aria-current={isHomePage && current === 'tool' ? 'page' : undefined}
@@ -101,6 +103,17 @@ function Header() {
               >
                 {t('nav.blog')}
               </LocalizedLink>
+              {currentLocale === 'en' ? (
+                <a
+                  href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=header&utm_campaign=nav_ai_sprite"
+                  target="_blank"
+                  rel="noopener"
+                  data-testid="header-ai-sprite-link"
+                  className="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors whitespace-nowrap"
+                >
+                  AI Sprite
+                </a>
+              ) : null}
               <a
                 href={FEEDBACK_FORM_URL}
                 target="_blank"
@@ -108,7 +121,7 @@ function Header() {
                 data-testid="header-feedback-link"
                 aria-label={t('nav.feedback')}
                 title={t('nav.feedback')}
-                className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-100 whitespace-nowrap"
+                className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2.5 py-2 text-sm font-medium text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-100 whitespace-nowrap"
               >
                 {t('nav.feedback')}
               </a>
@@ -148,6 +161,17 @@ function Header() {
               >
                 {t('nav.blog')}
               </LocalizedLink>
+              {currentLocale === 'en' ? (
+                <a
+                  href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=header&utm_campaign=nav_ai_sprite"
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-md px-3 py-2 font-semibold text-emerald-700 hover:bg-emerald-50"
+                >
+                  AI Sprite
+                </a>
+              ) : null}
               <a
                 href={FEEDBACK_FORM_URL}
                 target="_blank"

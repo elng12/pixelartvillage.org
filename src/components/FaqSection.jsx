@@ -16,6 +16,19 @@ function FaqSection({ title, items, sectionId = 'faq', backgroundClassName = 'bg
               </h3>
               <p className={`${compactLayout ? 'mt-2 text-sm' : 'mt-3 md:mt-4'} text-gray-700 leading-relaxed`}>
                 {faq.answer}
+                {faq.linkUrl && faq.linkLabel ? (
+                  <>
+                    {' '}
+                    <a
+                      href={faq.linkUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
+                    >
+                      {faq.linkLabel}
+                    </a>
+                  </>
+                ) : null}
               </p>
             </article>
           ))}

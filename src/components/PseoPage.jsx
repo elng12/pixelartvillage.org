@@ -886,6 +886,7 @@ export default function PseoPage() {
                 </div>
                 <a
                   href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=photo_to_sprite"
+                  target="_blank"
                   rel="noopener"
                   className="shrink-0 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
                 >
@@ -982,6 +983,7 @@ export default function PseoPage() {
               </LocalizedLink>
               <a
                 href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=gif_to_pixel"
+                target="_blank"
                 rel="noopener"
                 className="rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
               >

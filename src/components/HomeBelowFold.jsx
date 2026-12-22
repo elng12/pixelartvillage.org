@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import ShowcaseSection from './ShowcaseSection'
 import WplaceFeaturesSection from './WplaceFeaturesSection'
 import FeaturesSection from './FeaturesSection'
@@ -68,6 +69,37 @@ export default function HomeBelowFold({ spanishHome = false }) {
                 <p className="text-sm text-gray-600 leading-6">{tool.description}</p>
               </LocalizedLink>
             ))}
+            {currentLocale === 'en' ? (
+              <>
+                <Link
+                  to="/converter/gif-to-sprite-sheet/"
+                  data-testid="home-explore-gif-sprite-card"
+                  className="block rounded-lg border border-gray-200 bg-white px-4 py-4 hover:border-blue-300 hover:shadow-sm"
+                >
+                  <h3 className="text-sm font-semibold text-gray-900 mb-1">GIF to Sprite Sheet</h3>
+                  <p className="text-sm text-gray-600 leading-6">
+                    Unpack animated GIF frames into a clean transparent PNG sprite sheet and Atlas JSON locally in your browser.
+                  </p>
+                </Link>
+                <a
+                  href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=home&utm_campaign=explore_card"
+                  target="_blank"
+                  rel="noopener"
+                  data-testid="home-explore-ai-sprite-card"
+                  className="block rounded-lg border border-emerald-200 bg-emerald-50/40 px-4 py-4 hover:border-emerald-400 hover:shadow-sm"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <h3 className="text-sm font-semibold text-gray-900">AI Sprite Sheet Generator</h3>
+                    <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                      AI · 1 Free
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-600 leading-6">
+                    Turn one static character into 16-frame walk, idle, jump, or attack loops on our sister AI studio (sprite.pixelartvillage.org) — 1 free on sign-in, optional credit packs.
+                  </p>
+                </a>
+              </>
+            ) : null}
           </div>
         </div>
       </section>

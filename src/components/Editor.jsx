@@ -1,6 +1,8 @@
 import logger from '@/utils/logger'
 import { useMemo, useEffect, useRef, useReducer, useCallback, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useLocaleContext } from '@/hooks/useLocaleContext';
 import { useImageProcessor } from '../hooks/useImageProcessor';
 import { exportProcessedBlob } from '../utils/imageProcessor';
 import { LAYOUT_TOKENS, COLORS } from '../constants/design-tokens';
@@ -14,6 +16,8 @@ import { clampZoom, snapZoom } from '../utils/zoom-utils';
 
 function Editor({ image, fixedOutput: requestedFixedOutput, initialPreset = null, title, mobileFlow = false }) {
   const { t } = useTranslation()
+  const { currentLocale } = useLocaleContext()
+  const location = useLocation()
   const IS_E2E = String(import.meta.env.VITE_E2E) === '1'
   const fixedOutput = useMemo(() => {
     const width = Number(requestedFixedOutput?.width)
@@ -68,6 +72,7 @@ function Editor({ image, fixedOutput: requestedFixedOutput, initialPreset = null
 
   const [state, dispatch] = useReducer(reducer, initial);
   const [errorMsg, setErrorMsg] = useState('')
+  const [hasDownloaded, setHasDownloaded] = useState(false)
   const previewRef = useRef(null);
   const fileInputRef = useRef(null);
   const manualZoomRef = useRef(false)
@@ -285,8 +290,22 @@ function Editor({ image, fixedOutput: requestedFixedOutput, initialPreset = null
     document.body.appendChild(link)
     link.click();
     link.remove()
+    setHasDownloaded(true)
     setTimeout(() => URL.revokeObjectURL(url), 0);
   };
+
+  useEffect(() => {
+    setHasDownloaded(false)
+  }, [image])
+
+  const editorContentSlug = useMemo(() => {
+    const cleaned = String(location.pathname || '').replace(/^\/+|\/+$/g, '')
+    if (!cleaned) return 'home'
+    const parts = cleaned.split('/')
+    return parts[parts.length - 1] || 'home'
+  }, [location.pathname])
+
+  const postDownloadSpriteUrl = `https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=editor&utm_campaign=post_download&utm_content=${encodeURIComponent(editorContentSlug)}`
 
   const handleExportPaletteLibrary = useCallback(() => ({
     fileName: buildCustomPaletteLibraryFilename(),
@@ -365,6 +384,37 @@ function Editor({ image, fixedOutput: requestedFixedOutput, initialPreset = null
                   onChange={onFileSelected}
                 />
               </div>
+              {currentLocale === 'en' && hasDownloaded ? (
+                <aside
+                  data-testid="editor-post-download-cta"
+                  className="mt-3 flex flex-col items-start justify-between gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3.5 py-3 sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-gray-900">
+                      Want to animate your pixel sprite?
+                    </p>
+                    <p className="mt-0.5 text-xs text-gray-700">
+                      Turn 1 static character into a 16-frame walk, idle, jump, or attack sheet with SpriteVillage AI (1 free animation on sign-in).
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <a
+                      href={postDownloadSpriteUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 whitespace-nowrap"
+                    >
+                      Animate with AI &rarr;
+                    </a>
+                    <Link
+                      to="/converter/gif-to-sprite-sheet/"
+                      className="text-xs font-medium text-emerald-800 underline underline-offset-2 hover:text-emerald-950 whitespace-nowrap"
+                    >
+                      GIF to Sprite Sheet (Free)
+                    </Link>
+                  </div>
+                </aside>
+              ) : null}
             </div>
 
             {/* 控制区域 */}
