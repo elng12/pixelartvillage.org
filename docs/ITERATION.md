@@ -1,5 +1,13 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-30 英文 GIF 转换页 `/converter/gif-to-pixel-art/` 标题与描述优化（独立干净工作树）
+
+- 基于 2026-12-30 日报与近 28 天 GSC 词表（`gif pixelator` 68 曝光均排 7.4、`gif to pixel art` 22 曝光均排 1.2、`pixelate gif` 20 曝光均排 9.5），原页面标题仅 50 字符（含空泛 `| Online Tool |`）且描述仅 123 字符，未覆盖 `pixelator` 与 `pixelate gif` 搜索词。
+- 严格最小范围：仅修改 `src/content/pseo-pages.en.json` 中 `gif-to-pixel-art` 的 `title`、`metaDescription` 与本节，不改 H1、正文、其他转换页、首页或多语言页，且如实描述浏览器内单帧像素化与精灵导出能力，不虚标动图多帧导出。
+- 最终完整字符数核对（按字符计数）：
+  - 完整 `<title>`：`GIF to Pixel Art Converter & Pixelator | Pixel Art Village`（**58 字符**，符合 55–60 字符规则，保留核心词 `GIF to Pixel Art` 前置并覆盖 `Converter` 与 `Pixelator`）；
+  - 完整 `<meta name="description">`：`Convert and pixelate GIF files into pixel art free in your browser. Adjust pixel size, palettes, and dithering with live preview and clean sprite export.`（**153 字符**，符合 150–160 字符规则且不超构建 155 字符截断阈值，无截断与省略号）。
+
 ## 2026-12-30 瑞典语首页 `/sv/` 翻译穿帮修复与最小改稿（独立干净工作树）
 
 - 基于 2026-12-30 日报 `/sv/` 点击与点击率下滑排查及线上源码实证：`home.seoDescription` 整段为纯英文且构建时被截断、首屏 4 键缺失导致 H1 回退英文、`wplace.desc` 与 `wplace.features.size.desc` 为英文且含不实的 `Inga storleksbegränsningar`，且 `wplace.features.easy.desc` 与 `faq.items[0].question`（同时进入 `FAQPage` JSON-LD）存在 AI 翻译提示词穿帮文案、`faq.items[3].question` 为英文。
