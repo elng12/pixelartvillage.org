@@ -1,5 +1,10 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-30 西班牙语首页 `/es/` FAQ 穿帮清理（独立干净工作树）
+
+- 基于全站 18 语种只读巡检与哥飞 SEO Agent 优先级共识（顺位 1 零风险清错），发现 `/es/` 的 `faq.items[6].answer` 包含英文 AI 翻译穿帮提示（`English translation:` 与 `Wait, I need to clarify - the text you provided is already in Spanish...`），且直接污染线上 `FAQPage` JSON-LD。
+- 严格最小范围：仅清理 `public/locales/es/translation.json` 的 `faq.items[6].answer`（保留原西语正文，删除英文穿帮）与本节，完全不动 `home.seoTitle`（54 字符）、`home.seoDescription`（155 字符）、H1、其他语言或业务代码。
+
 ## 2026-12-30 英文 GIF 转换页 `/converter/gif-to-pixel-art/` 标题与描述优化（独立干净工作树）
 
 - 基于 2026-12-30 日报与近 28 天 GSC 词表（`gif pixelator` 68 曝光均排 7.4、`gif to pixel art` 22 曝光均排 1.2、`pixelate gif` 20 曝光均排 9.5），原页面标题仅 50 字符（含空泛 `| Online Tool |`）且描述仅 123 字符，未覆盖 `pixelator` 与 `pixelate gif` 搜索词。
