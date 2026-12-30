@@ -66,7 +66,7 @@ SEO 相关优先看：
 5. 子页面要做专项答案页，不要靠全站乱塞词解决。
 6. 每轮 SEO 必须写清楚只动哪个页面。
 7. 以后修改任一语言页面的 SEO 搜索标题时，最终完整标题 MUST 为 55–60 字符（含两端），包括程序追加的品牌名、空格和标点；不是只计算源码中的标题字段，也不要求正文 H1 使用同样长度。
-8. 以后修改任一语言页面的 SEO 搜索描述时，最终完整描述 MUST 为 150–160 字符（含两端），包括空格和标点；不能以构建时自动截断后的长度代替完整文案长度。
+8. 以后修改任一语言页面的 SEO 搜索描述时，最终完整描述 MUST 为 150–160 字符（含两端），包括空格和标点；由于 `scripts/build/prerender-spa.cjs` 的 `shortenText` 会在超过 155 字符时自动截断并追加 `…`，实操应控制在 **150–155 字符（含两端）**，严禁以截断后的长度代替完整文案。
 9. 在上述范围内尽量用足空间，优先放入符合页面主题和搜索意图的核心关键词及相关关键词。关键词必须与页面实际内容一致，保持该语言自然、准确、可读；不要重复堆词、加入无关词或为凑长度添加空话。不据关键词数量或字符长度保证曝光、权重或排名提升。
 10. 每轮修改后，必须记录最终标题和描述的实际字符数，并核对构建产物及真实页面中的对应值。按字符计数而不是字节计数，程序自动追加的品牌不得重复填写。
 11. 以上是本项目的执行规则，不是 Google 官方的固定字符上限。本次定规则不授权批量重写现有页面；仍按每轮指定页面执行，其他页面保持不变。
@@ -111,6 +111,12 @@ SEO 相关优先看：
 - Saturation
 - Palette
 
+排查或修改非英文首页（`/<lang>/`）时，额外必查：
+
+- 全量扫描 `public/locales/<lang>/translation.json`，清除 AI 翻译穿帮提示词（如 `already in`、`translate`、`I notice the text` 等）及 `faq.items` 残留（会直接进入 `FAQPage` JSON-LD）。
+- 核对 `home.seoDescription`、首屏 4 键（`home.heroTitle`、`home.heroSubtitle`、`home.heroSubtitle2`、`home.entrySupports`）与 `wplace` 已本地化且无英文回退。
+- 涉及上传限制的文案必须如实写明 `10 MiB` 与长边超 `2200 px` 等比缩放，禁止出现“无大小限制”等不实描述。
+
 ## 技术规则
 
 - JavaScript / JSX 用 ES modules。
@@ -142,6 +148,8 @@ SEO 相关优先看：
 3. 不要 `git add .`。
 4. 不要把已有无关本地改动混进提交。
 5. 提交前跑需要的检查，比如 `npm run build`、`npm run verify:dist`、`npm run lint`。
+6. 正式发版一律从最新 `origin/main` 建立独立临时 worktree（`package-lock.json` 一致时可软链 `node_modules`），在 Node 20 下完成 `lint`、`typecheck`、`build`、`sitemap:verify` 与本地真实浏览器验收，严禁直接从含旧草稿的本地 `main` 推送。
+7. 提交前必须检查并回滚 `prebuild` 自动重生成的无关 `public/pseo-og/`、`public/sitemap.xml`、`public/sitemap-hreflang-reference.xml` 改动，仅提交本轮目标文件与 `docs/ITERATION.md`；推送后须核验线上 HTTP 200 与实际 HTML 标签，验收完成再清理临时 worktree。
 
 如果用户只是让你补文档，不要顺手提交 git。
 
