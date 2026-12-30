@@ -1,5 +1,10 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-30 波兰语首页 `/pl/` 下载步骤 AI 穿帮清理（独立干净工作树）
+
+- 基于全站 18 语种只读巡检与哥飞 SEO Agent 优先级共识（顺位 1 零风险清错），发现 `/pl/` 的 `how.steps.download.desc` 含英文 AI 拒绝翻译穿帮提示（`The provided text is already in Polish...`）。
+- 严格最小范围：仅清理 `public/locales/pl/translation.json` 的 `how.steps.download.desc`（保留原波兰语正文）与本节，完全不动 `home.seoTitle`（49 字符）、`home.seoDescription`（151 字符）、H1、FAQ、其他语言或业务代码。
+
 ## 2026-12-30 西班牙语首页 `/es/` FAQ 穿帮清理（独立干净工作树）
 
 - 基于全站 18 语种只读巡检与哥飞 SEO Agent 优先级共识（顺位 1 零风险清错），发现 `/es/` 的 `faq.items[6].answer` 包含英文 AI 翻译穿帮提示（`English translation:` 与 `Wait, I need to clarify - the text you provided is already in Spanish...`），且直接污染线上 `FAQPage` JSON-LD。

@@ -176,7 +176,7 @@
       "download": "Pobierz",
       "upload.desc": "Wybierz lub przeciągnij obraz (PNG, JPG) do pixelizera.",
       "adjust.desc": "Dostosuj na żywo rozmiar pikseli, paletę i siatkę pikseli.",
-      "download.desc": "The provided text is already in Polish. If you meant to provide English text for translation to Polish, please provide the correct English string. If you want me to translate this Polish text to Polish, here it is:\n\nEksportuj jednym kliknięciem z generatora pixel art i udostępnij."
+      "download.desc": "Eksportuj jednym kliknięciem z generatora pixel art i udostępnij."
     }
   },
   "home": {
