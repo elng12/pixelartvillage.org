@@ -135,30 +135,23 @@
   },
   {
     "slug": "jpg-to-pixel-art",
-    "title": "JPG to Pixel Art | Image to Pixel Art Converter",
+    "title": "JPG to Pixel Art Converter (JPEG Free) | Pixel Art Village",
     "metaDescription": "Convert JPG to pixel art online instantly. Fine‑tune pixels and palettes with real-time preview, then export clean results — fast, free, and privacy‑first.",
-    "h1": "Convert JPG to Pixel Art Online",
+    "h1": "JPG to Pixel Art Converter & Pixelator",
+    "heroSubtitle": "Turn JPG and JPEG photos into clean pixel art free in your browser with adjustable pixel size, palettes, and dithering.",
+    "detailsHeading": "Working with JPG and JPEG files in this converter",
     "intro": [
       "Use this page when your source is a JPG photo, screenshot, or compressed graphic and you want a focused entry point. JPG files usually need a little more cleanup because compression can soften edges before the pixel conversion even starts.",
-      "Upload the JPG, adjust pixel size and palette, then export a cleaner result for avatars, posters, references, or retro graphics. If you want the broadest workflow for mixed sources, use the main image to pixel art converter."
+      "Upload the JPG, adjust pixel size and palette, then export a cleaner result for avatars, posters, references, or retro graphics."
     ],
     "toolHeading": "Upload a JPG and clean up the pixel conversion",
-    "toolSubtitle": "A narrower workflow for photo-heavy or compressed JPG sources.",
-    "toolSubtitle2": "For the full palette, dithering, and export workflow across any file type, use the main image to pixel art converter.",
-    "topCallout": {
-      "title": "Want the full converter instead of a JPG-first route?",
-      "body": [
-        "This page is useful when you already know the source is a JPG. For broader image-to-pixel-art work, the main converter is the better long-term workflow."
-      ],
-      "ctaLabel": "Open the full image to pixel art converter",
-      "ctaTo": "/converter/image-to-pixel-art/"
-    },
+    "toolSubtitle": "Upload a JPG or JPEG up to 10 MiB, preview changes live, and download a crisp PNG, JPEG, or WebP pixel result.",
     "bottomCallout": {
-      "title": "Need more control after the first JPG pass?",
+      "title": "Need the general-purpose converter for other formats?",
       "body": [
-        "Switch to the main converter when you want to compare results across different source types or keep the same workflow for screenshots, logos, and illustrations too."
+        "Switch to the main converter when you want to work with PNG transparency, GIFs, WebP images, or mixed source types in the same workflow."
       ],
-      "ctaLabel": "Continue in the main converter",
+      "ctaLabel": "Open the image to pixel art converter",
       "ctaTo": "/converter/image-to-pixel-art/"
     }
   },

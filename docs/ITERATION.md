@@ -1,5 +1,13 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-30 英文 JPG 转换页 `/converter/jpg-to-pixel-art/` 工具优先首屏升级与标题优化（独立干净工作树）
+
+- 基于 2026-12-30 全站 13 个转换页 858px 视口实测与哥飞 SEO Agent 跨线排序共识（顺位 2，5 个旧模板页中流量最高：28 天 43 点击 / 558 曝光，`jpg to pixel` 排 4.8、`jpg to pixel converter` 排 6.8、`jpeg to pixel converter` 排 6.5）：原页面为旧版文案+顶部蓝框赶人布局，H1 仅 24px（小于下方 48px H2），上传按钮掉至 922px 桌面首屏外，且原标题仅 47 字符、无品牌名并含与主转换页重叠的 `Image to Pixel Art Converter`。
+- 严格最小范围：仅修改 `src/content/pseo-pages.en.json` 的 `jpg-to-pixel-art` 与本节，复用 `PseoPage.jsx` 既有 `isEnglishHeroConverter` 模板（新增 `heroSubtitle` 与 `detailsHeading`、移除顶部 `topCallout` 与首屏导流句 `toolSubtitle2`），将 H1 升为首屏 48px 主标题并带入 `Pixelator`，明确 10 MiB 上限与 PNG/JPEG/WebP 输出，保留原 155 字符描述，不动其他页面或业务 JSX。
+- 最终完整字符数核对（按字符计数）：
+  - 完整 `<title>`：`JPG to Pixel Art Converter (JPEG Free) | Pixel Art Village`（**58 字符**，符合 55–60 字符规则，保留 `JPG to Pixel Art Converter` 前置并覆盖 `JPEG`、`Free` 与品牌后缀，全站 14 个英文主标题唯一）；
+  - 完整 `<meta name="description">`（未修改）：`Convert JPG to pixel art online instantly. Fine‑tune pixels and palettes with real-time preview, then export clean results — fast, free, and privacy‑first.`（**155 字符**，无截断）。
+
 ## 2026-12-30 波兰语首页 `/pl/` 下载步骤 AI 穿帮清理（独立干净工作树）
 
 - 基于全站 18 语种只读巡检与哥飞 SEO Agent 优先级共识（顺位 1 零风险清错），发现 `/pl/` 的 `how.steps.download.desc` 含英文 AI 拒绝翻译穿帮提示（`The provided text is already in Polish...`）。
