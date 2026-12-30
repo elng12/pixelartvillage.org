@@ -1,5 +1,13 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-30 英文图片转换页搜索标题去重上线（独立干净工作树）
+
+- 用户批准按顺序发布 12 月 29 日本地验收通过的 `/converter/image-to-pixel-art/` 标题去重改动，从最新远端 `origin/main`（`4f07bb1`）建立独立干净工作树单独提交推送，消除与首页 `/` 的同名标题巡检告警。
+- 严格最小范围：仅修改 `src/content/pseo-pages.en.json` 的 `image-to-pixel-art` 标题与本节，不动首页、其他转换页、多语言页、描述或 H1。
+- 最终完整字符数核对（按字符计数）：
+  - 完整 `<title>`：`Image to Pixel Art Converter & Dithering | Pixel Art Village`（**60 字符**，符合 55–60 字符规则，首页仍保持 48 字符原值）；
+  - 完整 `<meta name="description">`（未改）：`Use the full image to pixel art converter for PNG, JPG, GIF, and WEBP files with live preview, palette controls, dithering, and private browser processing.`（**155 字符**）。
+
 ## 2026-12-21 双高流量转换页挂接 SpriteVillage 与免费 GIF 精灵表导流卡
 
 - 用户明确批准按顺序执行上线后增长第 1 步：仅在英文 `/converter/photo-to-sprite-converter/` 与 `/converter/gif-to-pixel-art/` 工具区下方新增一张克制的导流卡片（不改动任一页面的 Title、Meta Description、H1、Canonical、FAQ、多语言页或工具逻辑）。
