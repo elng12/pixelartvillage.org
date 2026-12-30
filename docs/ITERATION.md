@@ -1,5 +1,13 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-30 瑞典语首页 `/sv/` 翻译穿帮修复与最小改稿（独立干净工作树）
+
+- 基于 2026-12-30 日报 `/sv/` 点击与点击率下滑排查及线上源码实证：`home.seoDescription` 整段为纯英文且构建时被截断、首屏 4 键缺失导致 H1 回退英文、`wplace.desc` 与 `wplace.features.size.desc` 为英文且含不实的 `Inga storleksbegränsningar`，且 `wplace.features.easy.desc` 与 `faq.items[0].question`（同时进入 `FAQPage` JSON-LD）存在 AI 翻译提示词穿帮文案、`faq.items[3].question` 为英文。
+- 严格最小范围：仅修改 `public/locales/sv/translation.json` 与本节，参照已验证的阿语/德语/意语/波兰语模板新增首屏 4 键（`home.heroTitle`、`home.heroSubtitle`、`home.heroSubtitle2`、`home.entrySupports`），本地化 `home.seoDescription` 与 `wplace` 5 键（含真实 10 MiB / 2200 px 限制），并清理 `faq.title`、`faq.items[0].question` 与 `faq.items[3].question` 的穿帮与英文残留。完全不动 `home.seoTitle`（51 字符）、其他语言、英文页面或业务代码。
+- 最终完整字符数核对（按字符计数）：
+  - 完整 `<title>`（未修改）：`Bild till pixelkonst-omvandlare | Pixel Art Village`（**51 字符**）；
+  - 完整 `<meta name="description">`（已修改）：`Omvandla bild eller foto till pixelkonst online gratis på Pixel Art Village. Justera pixelstorlek och paletter för PNG, JPG, GIF och WEBP och ladda ner.`（**152 字符**，满足项目 150–160 字符规则且不超构建 155 字符截断阈值，无截断与省略号）。
+
 ## 2026-12-30 英文图片转换页搜索标题去重上线（独立干净工作树）
 
 - 用户批准按顺序发布 12 月 29 日本地验收通过的 `/converter/image-to-pixel-art/` 标题去重改动，从最新远端 `origin/main`（`4f07bb1`）建立独立干净工作树单独提交推送，消除与首页 `/` 的同名标题巡检告警。

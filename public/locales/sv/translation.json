@@ -242,8 +242,8 @@
     "title": "Select language"
   },
   "wplace": {
-    "title": "Perfekt verktyg för pixel art Village-användare",
-    "desc": "The ultimate companion for pixel art Village – convert any image into pure pixel images with real-time preview, smart palettes and instant export. Create pixel art with our image tools.",
+    "title": "Därför väljer skapare Pixel Art Village",
+    "desc": "Förvandla bilder och foton till ren pixelkonst direkt i webbläsaren med Pixel Art Village – med liveförhandsvisning, egna paletter och snabb export.",
     "features": {
       "free": {
         "title": "100 % gratis",
@@ -255,11 +255,11 @@
       },
       "easy": {
         "title": "Enkelt för alla spelare",
-        "desc": "Den text du angav är redan på svenska. Får jag den engelska texten du vill översätta?"
+        "desc": "Snabbt och lättanvänt gränssnitt med direkt förhandsvisning. Testa pixelstorlekar, färgpaletter och stilar med bara några klick."
       },
       "size": {
-        "title": "Inga storleksbegränsningar",
-        "desc": "Upload images of any size — from tiny icons to large graphics — with smooth scaling and responsive image previews using advanced palettes."
+        "title": "Filstorleksgräns",
+        "desc": "Maximal filstorlek: 10 MiB (10 485 760 byte). Bilder med en långsida över 2200 pixlar skalas ner proportionellt före bearbetning."
       }
     }
   },
@@ -504,10 +504,10 @@
     "emailHint": "Den här inkorgen är det snabbaste sättet att rapportera en trasig sida, ställa en fråga om arbetsflödet eller diskutera ett samarbete."
   },
   "faq": {
-    "title": "pixel art Village: Vanliga frågor",
+    "title": "Pixel Art Village: Vanliga frågor",
     "items": [
       {
-        "question": "I notice the text you provided (\"Är denna digitala bildtillverkare med palettkontroller gratis?\") is already in Swedish, but your instruction asks to translate \"from English into Swedish.\" \n\nCould you please provide the English text that needs to be translated into Swedish?",
+        "question": "Är det gratis att omvandla bilder till pixelkonst?",
         "answer": "Ja. Image Village är ett helt gratis bildverktyg online för alla användare. Njut av obegränsade bildkonverteringar, anpassade palettkontroller och högupplösta nedladdningar med avancerade paletter utan kostnad."
       },
       {
@@ -519,7 +519,7 @@
         "answer": "Vår digitala bildskapare med palettkontroller är perfekt för att skapa spelsprites. Ladda upp din karaktärs bild, justera storleken för att matcha ditt spels visuella stil och använd de anpassade palettkontrollerna för att passa din motors färggränser. Skapa pixelkonst med avancerade paletter som hjälper dig att göra den perfekta spriten som en transparent PNG."
       },
       {
-        "question": "Can I adjust the pixel grid on my image?",
+        "question": "Kan jag justera pixelrutnätet på min bild?",
         "answer": "Absolut. Liveredigeraren innehåller ett \"Visa rutnät\"-alternativ. Detta pixelrutnätsöverlägg hjälper dig att se de enskilda pixlarna tydligt, vilket är användbart för att finjustera din konst eller för att lära dig hur pixeleringseffekten fungerar på din bild."
       },
       {
@@ -591,7 +591,11 @@
   },
   "home": {
     "seoTitle": "Bild till pixelkonst-omvandlare | Pixel Art Village",
-    "seoDescription": "Image to pixel art online with Pixel Art Village. Adjust pixel size and palettes, preview live, and export crisp sprites, icons, or retro graphics in seconds."
+    "seoDescription": "Omvandla bild eller foto till pixelkonst online gratis på Pixel Art Village. Justera pixelstorlek och paletter för PNG, JPG, GIF och WEBP och ladda ner.",
+    "heroTitle": "Omvandla bilder till pixelkonst",
+    "heroSubtitle": "Omvandla bilder och foton i PNG, JPG, GIF och WEBP till pixelkonst gratis i webbläsaren. Justera pixelstorlek, färgpalett och färgutjämning med liveförhandsvisning.",
+    "heroSubtitle2": "Ladda upp en bild och se varje ändring direkt i förhandsvisningen. All bearbetning sker lokalt i webbläsaren på din enhet.",
+    "entrySupports": "Stöder PNG, JPG, GIF och WEBP. Maximal filstorlek: 10 MiB; bilder med en långsida över 2200 pixlar skalas ner proportionellt före bearbetning."
   },
   "header": {
     "mainNav": "Huvudnavigation",
