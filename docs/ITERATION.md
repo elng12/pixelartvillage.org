@@ -1,5 +1,10 @@
 # Pixel Art Village 迭代记录
 
+## 2026-12-31 瑞典语首页 `/sv/` 残留中文、英文与品牌名清理（独立干净工作树）
+
+- 基于 2026-12-31 日报巡检复核，确认 `/sv/` 首屏与 SEO 标签已在 2026-12-30 上线，但线上仍残留 1 句中文（`paletteManager.importDescSuffix`）、多处漏翻英文（`features.live.desc`、`how.steps.adjust.desc`、`footer.tools`、`footer.links.how`、`tool.ariaUpload`、`adjustments.pixelSize`、`adjustments.autoPalette`、`lang.title`、`preview.alt`、`preview.processing`）及不统一/直译品牌名（`pixelkonstby`、`Image Village`、`pixel Village`、`pixelart Village`、`pixel art Village`）。
+- 严格最小范围：仅修改 `public/locales/sv/translation.json` 上述 20 处 `/sv/` 相关文案与本节，完全不动任何页面的 SEO 标题与描述（`/sv/` 完整 `<title>` 维持 51 字符、`<meta name="description">` 维持 152 字符）、H1、首屏 4 键、上传限制文案、其他语言或业务代码。
+
 ## 2026-12-30 英文 JPG 转换页 `/converter/jpg-to-pixel-art/` 工具优先首屏升级与标题优化（独立干净工作树）
 
 - 基于 2026-12-30 全站 13 个转换页 858px 视口实测与哥飞 SEO Agent 跨线排序共识（顺位 2，5 个旧模板页中流量最高：28 天 43 点击 / 558 曝光，`jpg to pixel` 排 4.8、`jpg to pixel converter` 排 6.8、`jpeg to pixel converter` 排 6.5）：原页面为旧版文案+顶部蓝框赶人布局，H1 仅 24px（小于下方 48px H2），上传按钮掉至 922px 桌面首屏外，且原标题仅 47 字符、无品牌名并含与主转换页重叠的 `Image to Pixel Art Converter`。

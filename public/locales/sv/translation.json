@@ -29,7 +29,7 @@
     "homeLinkAria": "Pixel Art Village hem"
   },
   "footer": {
-    "tools": "Tools",
+    "tools": "Verktyg",
     "formats": "Format",
     "explore": "Utforska",
     "community": "Gemenskap",
@@ -39,9 +39,9 @@
     "contact": "Kontakta",
     "github": "GitHub",
     "cta": {
-      "ariaStart": "Starta bild till pixelkonst i pixelart Village"
+      "ariaStart": "Börja omvandla bilder till pixelkonst i Pixel Art Village"
     },
-    "copy": "© {{year}} pixelkonstby. Alla rättigheter reserverade.",
+    "copy": "© {{year}} Pixel Art Village. Alla rättigheter reserverade.",
     "links": {
       "generator": "Digital bildkonverterare och bildgenerator med paletten",
       "converter": "Bild till pixelkonstkonverterare med anpassad palett",
@@ -51,8 +51,8 @@
       "jpg2pixel": "JPG till pixelkonst med anpassade paletter",
       "img2pixel": "IMG till pixelkonst med palettalternativen",
       "gridPreview": "Förhandsvisning av pixelnät",
-      "how": "How it works",
-      "start": "Börja i pixel art Village",
+      "how": "Hur det fungerar",
+      "start": "Börja i Pixel Art Village",
       "tips": "Tips och paletter",
       "privacyLocal": "Sekretess och lokal behandling"
     },
@@ -128,7 +128,7 @@
     "supports": "Stöder PNG, JPG, GIF - upp till 10 MB",
     "chooseFile": "Välj fil",
     "preparing": "Förbereder bild...",
-    "ariaUpload": "Upload image (drag and drop or click to choose)",
+    "ariaUpload": "Ladda upp bild (dra och släpp eller klicka för att välja)",
     "ariaChoose": "Välj bildfil"
   },
   "upload": {
@@ -158,7 +158,7 @@
       "contrastBtnTitle": "Återställ kontrast",
       "saturationBtnTitle": "Återställ mättnad"
     },
-    "pixelSize": "Pixel size: {{value}}",
+    "pixelSize": "Pixelstorlek: {{value}}",
     "section": {
       "color": "Färgjusteringar"
     },
@@ -176,7 +176,7 @@
       "rgb": "RGB (snabb)",
       "lab": "LAB (exakt, långsammare)"
     },
-    "autoPalette": "Create palette from the image",
+    "autoPalette": "Skapa palett från bilden",
     "paletteSize": "Högsta antal färger i genererad palett: {{value}}",
     "dither": "Aktivera dithering (Floyd–Steinberg)",
     "zoom": "Zoom: {{value}}x",
@@ -233,13 +233,13 @@
     "after": "Efter",
     "alt": {
       "before": "Originalbild före konvertering till pixelkonst",
-      "after": "En landskapsbild konverterad till 8-bitars pixelkonst av pixelart Village-generatorn"
+      "after": "En landskapsbild konverterad till 8-bitars pixelkonst av Pixel Art Village-generatorn"
     },
     "descFull": "Se hur vår bild till pixelkonst-omvandlare förvandlar dina foton till klar pixelkonst."
   },
   "lang": {
     "label": "Språk",
-    "title": "Select language"
+    "title": "Välj språk"
   },
   "wplace": {
     "title": "Därför väljer skapare Pixel Art Village",
@@ -272,7 +272,7 @@
     },
     "live": {
       "title": "Live-justeringar",
-      "desc": "Tweak pixel size, dithering, contrast, and brightness while your image to pixel art results update instantly. Side-by-side changes appear with no lag, so you can compare options and settle on the perfect look faster. Live preview reduces guesswork and keeps your image to pixel art conversions predictable on every export."
+      "desc": "Justera pixelstorlek, dithering, kontrast och ljusstyrka medan din pixelkonst uppdateras direkt. Ändringarna visas sida vid sida utan fördröjning så att du snabbt kan jämföra alternativ och hitta rätt stil. Liveförhandsvisningen gör varje export förutsägbar."
     },
     "clientSide": {
       "title": "100% klientsida",
@@ -280,14 +280,14 @@
     }
   },
   "how": {
-    "title": "Hur pixel art Village fungerar",
-    "desc": "Använd pixel art Village för att konvertera bild till pixel art i tre enkla steg.",
+    "title": "Hur Pixel Art Village fungerar",
+    "desc": "Använd Pixel Art Village för att omvandla bilder till pixelkonst i tre enkla steg.",
     "steps": {
       "upload": "Ladda upp",
       "adjust": "Justera",
       "download": "Ladda ner",
       "upload.desc": "Välj eller dra din bild (PNG, JPG) till bildprocessorn för bildkonvertering.",
-      "adjust.desc": "Use live controls to fine-tune pixel size, palette, and pixel grid with custom palettes.",
+      "adjust.desc": "Justera pixelstorlek, färgpalett och pixelrutnät i realtid med egna färgpaletter.",
       "download.desc": "Ett klick för att exportera från bildgeneratorn och dela din bildskapande."
     }
   },
@@ -508,11 +508,11 @@
     "items": [
       {
         "question": "Är det gratis att omvandla bilder till pixelkonst?",
-        "answer": "Ja. Image Village är ett helt gratis bildverktyg online för alla användare. Njut av obegränsade bildkonverteringar, anpassade palettkontroller och högupplösta nedladdningar med avancerade paletter utan kostnad."
+        "answer": "Ja. Pixel Art Village är ett helt gratis bildverktyg online för alla användare. Njut av obegränsade bildkonverteringar, anpassade palettkontroller och högupplösta nedladdningar med avancerade paletter utan kostnad."
       },
       {
         "question": "Är min bild privat? Laddar du upp bildfiler?",
-        "answer": "Din bildintegritet är garanterad. Dina bildfiler lämnar aldrig din enhet eftersom all bildbehandling sker lokalt i din webbläsare. Image Village kan inte komma åt dina bildfiler, vilket gör det till en säker digital bildskapare från dina bilder med palettalternativ."
+        "answer": "Din bildintegritet är garanterad. Dina bildfiler lämnar aldrig din enhet eftersom all bildbehandling sker lokalt i din webbläsare. Pixel Art Village kan inte komma åt dina bildfiler, vilket gör det till en säker digital bildskapare från dina bilder med palettalternativ."
       },
       {
         "question": "Hur förvandlar jag en bild till en spelsprite med anpassad palett?",
@@ -528,7 +528,7 @@
       },
       {
         "question": "Kan jag använda den genererade pixelkonsten kommersiellt?",
-        "answer": "Ja. Du äger rättigheterna till dina ursprungliga uppladdningar och till de genererade resultaten. Du kan använda grafik gjord med pixel Village för alla ändamål, inklusive kommersiella projekt. Skapa pixelkonst med våra verktyg för obegränsad kommersiell användning."
+        "answer": "Ja. Du äger rättigheterna till dina ursprungliga uppladdningar och till de genererade resultaten. Du kan använda grafik gjord med Pixel Art Village för alla ändamål, inklusive kommersiella projekt. Skapa pixelkonst med våra verktyg för obegränsad kommersiell användning."
       },
       {
         "question": "Vilka format kan jag använda med denna bildpixelator?",
@@ -552,7 +552,7 @@
     "delete": "Ta bort palett",
     "importTitle": "Importera en palett",
     "importDesc": "Klistra in en Lospec-URL eller en lista med hexfärger, eller bläddra bland utvalda Lospec-paletter nedan.",
-    "importDescSuffix": "，这是最大的像素艺术调色板社区，拥有 5000+ 配色方案。",
+    "importDescSuffix": ", världens största community för pixelkonstpaletter med över 5 000 färgscheman.",
     "importSuccess": "Paletten {{name}} importerades.",
     "defaultImportedName": "Importerad palett",
     "directImportTitle": "Direktimport",
@@ -605,8 +605,8 @@
     "fallbackNotice": "Innehåll för detta språk kommer snart. Visar engelska för närvarande."
   },
   "preview": {
-    "alt": "Pixel art preview",
+    "alt": "Förhandsvisning av pixelkonst",
     "sizeBadge": "{{w}}×{{h}} px ({{mp}} MP)",
-    "processing": "Processing image…"
+    "processing": "Bearbetar bild…"
   }
 }
