@@ -1,14 +1,21 @@
 // Consent Mode v2 lightweight initializer (no inline scripts; CSP-safe)
-// - Applies stored user choice if exists (only when CMP is not present)
-// - Watches consent updates to load optional scripts after consent
+// - Ensures regional consent defaults exist if /consent-default.js did not run
+// - Applies stored opt-out preferences (never overrides EEA regional denied defaults with legacy grants)
+// - Watches consent updates to load optional scripts
 
-import { cancelAdSenseLoad, scheduleAdSenseLoad } from './utils/loadAdSense.js'
+import { cancelAdSenseLoad, ensureAdSenseLoaded } from './utils/loadAdSense.js'
 import { ensureClarityLoaded } from './clarity-init.js'
 import { ensureGaLoaded } from './ga-init.js'
 import { ensureGtmLoaded, insertGtmNoScript } from './gtm-init.js'
-import { createConsentUpdate, hasConsentManager, readConsentChoice } from './utils/consent.js'
+import { hasConsentManager, readConsentChoice } from './utils/consent.js'
 import logger from './utils/logger.js'
 
+const EEA_UK_CH_REGIONS = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+  'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU',
+  'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+  'GB', 'CH',
+]
 const CONSENT_KEYS = ['ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization']
 const consentState = Object.fromEntries(CONSENT_KEYS.map((key) => [key, 'denied']))
 const ENABLE_ANALYTICS = Boolean(import.meta.env.PROD) && String(import.meta.env.VITE_ENABLE_ANALYTICS) === '1'
@@ -16,14 +23,26 @@ const CONSENT_EVENT_NAME = 'pv:analytics-consent'
 
 function ensureConsentDefaults() {
   try {
-    if (window.__pvConsentDefaultApplied) return
+    if (window.__pvConsentDefaultApplied) {
+      if (typeof window.__pvAnalyticsConsentGranted !== 'boolean') {
+        window.__pvAnalyticsConsentGranted = false
+      }
+      return
+    }
     window.dataLayer = window.dataLayer || []
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments) }
+    window.gtag('consent', 'default', {
+      ad_storage: 'granted',
+      analytics_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+    })
     window.gtag('consent', 'default', {
       ad_storage: 'denied',
       analytics_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
+      region: EEA_UK_CH_REGIONS,
       wait_for_update: 500,
     })
     window.__pvAnalyticsConsentGranted = false
@@ -45,6 +64,7 @@ function applyConsentUpdate(update) {
     logger.warn('[consent] Ignoring an invalid consent update.')
     return
   }
+  const prevAnalytics = consentState.analytics_storage
   let changed = false
   for (const key of CONSENT_KEYS) {
     if (key in update && update[key] !== consentState[key]) {
@@ -56,11 +76,11 @@ function applyConsentUpdate(update) {
   const analyticsGranted = consentState.analytics_storage === 'granted'
   syncAnalyticsConsentFlag(analyticsGranted)
   if (consentState.ad_storage === 'granted') {
-    try { scheduleAdSenseLoad({ delayMs: 8000 }) } catch { /* no-op */ }
+    try { ensureAdSenseLoaded() } catch { /* no-op */ }
   } else {
     cancelAdSenseLoad()
   }
-  if (analyticsGranted && ENABLE_ANALYTICS) {
+  if (analyticsGranted && prevAnalytics !== 'granted' && ENABLE_ANALYTICS) {
     try { ensureGaLoaded() } catch { /* no-op */ }
     try { ensureClarityLoaded() } catch { /* no-op */ }
     try { ensureGtmLoaded() } catch { /* no-op */ }
@@ -102,17 +122,25 @@ ensureConsentDefaults()
 watchConsentUpdates()
 scanExistingDataLayer()
 
-// Apply stored choice (only if no CMP is detected)
+// Apply stored opt-out choices when /consent-default.js did not run and no CMP is detected.
 try {
-  if (!hasConsentManager()) {
+  if (!hasConsentManager() && !window.__pvSavedConsentApplied) {
     const saved = readConsentChoice()
     if (saved) {
-      const update = createConsentUpdate(saved)
-      try {
-        const gtag = window.gtag || (function(){ window.dataLayer = window.dataLayer || []; return function(){ window.dataLayer.push(arguments) } })()
-        gtag('consent', 'update', update)
-      } catch { /* no-op */ }
-      applyConsentUpdate(update)
+      const optOut = {}
+      if (saved.analytics === false) optOut.analytics_storage = 'denied'
+      if (saved.advertising === false) {
+        optOut.ad_storage = 'denied'
+        optOut.ad_user_data = 'denied'
+        optOut.ad_personalization = 'denied'
+      }
+      if (Object.keys(optOut).length > 0) {
+        try {
+          const gtag = window.gtag || (function(){ window.dataLayer = window.dataLayer || []; return function(){ window.dataLayer.push(arguments) } })()
+          gtag('consent', 'update', optOut)
+        } catch { /* no-op */ }
+        applyConsentUpdate(optOut)
+      }
     }
   }
 } catch { /* no-op */ }

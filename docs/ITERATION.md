@@ -1,5 +1,15 @@
 # Pixel Art Village 迭代记录
 
+## 2027-01-01 修复 AdSense 非欧洲流量拦截与 8 秒加载延迟（独立干净工作树）
+
+- 基于 2027-01-01 AdSense 实测数据（7 天 1,596 PV / 1,839 展示 / $2.33）、同期 GSC 流量（7 天 4,018 点击，前 8 国家中非欧洲占比超 80%）及哥飞 SEO Agent 会诊结论，确认主要收入漏损来自两处前端拦截：① `public/consent-default.js` 与 `src/consent-init.js` 对全球访客默认 `ad_storage: 'denied'` 且在点击自制底部横幅前不加载 `adsbygoogle.js`；② `src/utils/loadAdSense.js` 对已同意用户仍追加 8 秒加载延迟。上线前已在 AdSense 后台实核 `pixelartvillage.org` 的「欧洲法规」Google 认证 CMP 消息处于已发布开启状态（支持 32 语种）。
+- 严格最小范围（经 Codex 只读独立审查并修复 4 项审查问题）：
+  - `public/consent-default.js` 与 `src/consent-init.js`：改为按 Google Consent Mode v2 官方规范分地区默认（非 EEA/UK/CH 默认 `granted`，EEA + 英国 + 瑞士 32 国默认 `denied` + `wait_for_update: 500`）；同步读取本地已保存选择时仅发出显式拒绝（`denied`）更新，不以旧版非认证记录覆盖欧洲默认拒绝；应用内部 `consentState` 与 `__pvAnalyticsConsentGranted` 仍默认保守为拒绝直至收到显式同意更新；
+  - `index.html`、`scripts/build/prerender-spa.cjs`、`src/utils/loadAdSense.js`、`src/components/Seo.jsx`、`public/turbo0.html`：将 `/consent-default.js` 改为 `<head>` 同步执行，并在其后直接异步引入官方 `adsbygoogle.js`（取消 8 秒延迟），同时从 `404.html`、各语种 `/blog/404.html` 及 `public/turbo0.html` 剔除 AdSense 脚本，并在从 404 SPA 导航回正常页移除 `noindex` 后恢复调用 `ensureAdSenseLoaded()`；
+  - `public/_headers`：向 CSP 的 `img-src` 与 `connect-src` 补齐 `https://fundingchoicesmessages.google.com`；
+  - `src/components/ConsentBanner.jsx`：停掉全局主动弹出的自制底部 Cookie 横幅（避免与 Google 官方 CMP 撞双弹窗并释放非欧洲用户画布），保留页脚 `Cookie Settings` 弹窗（未保存记录时默认不预勾选，防未加载 CMP 的欧洲用户误授同意）；
+  - `scripts/test/consent-tests.js`：补充 `consent-default.js` 分地区默认/仅拒绝同步回放及 `noindex` 跳过单测。不动任何 SEO TDK/H1/正文/布局、不加手动广告位、不碰子站导流链接。
+
 ## 2027-01-01 清理全站指向子站 `sprite.pixelartvillage.org` 的 UTM 参数（独立干净工作树）
 
 - 基于 2027-01-01 GSC 11 月 vs 12 月复查与哥飞 SEO Agent 两轮讨论共识：全站页头导航、页脚及页内导流链接指向子站 `sprite.pixelartvillage.org` 时附带了 `utm_source`/`utm_medium`/`utm_campaign`/`utm_content` 参数，GSC 中已出现带参地址 `https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=header&utm_campaign=nav_ai_sprite` 获得 1,096 次曝光（0 点击、均排 5.3），存在与子站规范首页重复收录及归因混淆风险。实测确认子站自身干净首页与带参页均已返回 `<link rel="canonical" href="https://sprite.pixelartvillage.org/">`。

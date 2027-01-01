@@ -10,6 +10,7 @@ export function cancelAdSenseLoad() {
 export function ensureAdSenseLoaded() {
   try {
     if (window.__adsenseLoaded) return
+    if (document.querySelector('meta[name="robots"][content*="noindex"]')) return
     // 已经存在 adsbygoogle 全局变量也视为已加载
     if (window.adsbygoogle && Array.isArray(window.adsbygoogle)) {
       window.__adsenseLoaded = true

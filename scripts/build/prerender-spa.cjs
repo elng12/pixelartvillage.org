@@ -2147,6 +2147,7 @@ async function prerender() {
     .replace(/\n?\s*<link\b(?=[^>]*\bhreflang=)[^>]*>\s*/ig, '')
     .replace(/\n?\s*<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])[^>]*>\s*/ig, '')
     .replace(/\n?\s*<script\b(?=[^>]*\bid=["']pv-initial-content["'])[^>]*>[\s\S]*?<\/script>\s*/ig, '')
+    .replace(/\n?\s*<script\b(?=[^>]*\bsrc=["']https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'])[^>]*><\/script>\s*/ig, '')
   if (!/<div id="root"><\/div>/.test(errorBase)) {
     throw new Error('Error page base is missing the application root placeholder')
   }

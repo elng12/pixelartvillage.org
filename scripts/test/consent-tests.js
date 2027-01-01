@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import vm from 'node:vm'
 import {
   CONSENT_STORAGE_KEY,
   createConsentUpdate,
@@ -11,7 +12,7 @@ import {
   saveConsentChoice,
 } from '../../src/utils/consent.js'
 import safeStorage from '../../src/utils/safeStorage.js'
-import { cancelAdSenseLoad, scheduleAdSenseLoad } from '../../src/utils/loadAdSense.js'
+import { cancelAdSenseLoad, ensureAdSenseLoaded, scheduleAdSenseLoad } from '../../src/utils/loadAdSense.js'
 
 function memoryStorage() {
   const values = new Map()
@@ -167,4 +168,73 @@ export function registerConsentTests(test) {
       JSON.parse(fs.readFileSync('public/locales/en/translation.json', 'utf8')).consent,
     )
   })
+
+  test('consent-default.js sets non-EEA granted, EEA/UK/CH denied, and only emits opt-out updates from storage', () => {
+    const code = fs.readFileSync('public/consent-default.js', 'utf8')
+    const runDefault = (storedValue) => {
+      const storage = memoryStorage()
+      if (storedValue !== undefined) storage.setItem(CONSENT_STORAGE_KEY, storedValue)
+      const sandbox = {
+        window: {
+          location: { hostname: 'pixelartvillage.org' },
+          localStorage: storage,
+          sessionStorage: memoryStorage(),
+        },
+        document: { cookie: '' },
+      }
+      sandbox.globalThis = sandbox
+      vm.runInNewContext(code, sandbox)
+      return {
+        dataLayer: JSON.parse(JSON.stringify(sandbox.window.dataLayer.map((args) => Array.from(args)))),
+        defaultApplied: sandbox.window.__pvConsentDefaultApplied,
+        savedApplied: sandbox.window.__pvSavedConsentApplied,
+      }
+    }
+
+    const fresh = runDefault(undefined)
+    assert.equal(fresh.defaultApplied, true)
+    assert.equal(fresh.savedApplied, true)
+    assert.equal(fresh.dataLayer.length, 2)
+    assert.deepEqual(fresh.dataLayer[0], ['consent', 'default', {
+      ad_storage: 'granted',
+      analytics_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+    }])
+    assert.equal(fresh.dataLayer[1][0], 'consent')
+    assert.equal(fresh.dataLayer[1][1], 'default')
+    assert.equal(fresh.dataLayer[1][2].ad_storage, 'denied')
+    assert.equal(fresh.dataLayer[1][2].analytics_storage, 'denied')
+    assert.equal(fresh.dataLayer[1][2].wait_for_update, 500)
+    assert.equal(fresh.dataLayer[1][2].region.length, 32)
+    assert.ok(fresh.dataLayer[1][2].region.includes('DE'))
+    assert.ok(fresh.dataLayer[1][2].region.includes('GB'))
+    assert.ok(fresh.dataLayer[1][2].region.includes('CH'))
+    assert.ok(!fresh.dataLayer[1][2].region.includes('KR'))
+    assert.ok(!fresh.dataLayer[1][2].region.includes('US'))
+
+    // Legacy granted choice must NOT push a 'granted' update that could bypass EEA defaults
+    const legacyGranted = runDefault(JSON.stringify({ granted: true, ts: 123 }))
+    assert.equal(legacyGranted.dataLayer.length, 2)
+
+    // Saved opt-out must push 'denied' update synchronously before Google tags run
+    const optOutAds = runDefault(JSON.stringify({ version: 2, analytics: true, advertising: false, granted: false }))
+    assert.equal(optOutAds.dataLayer.length, 3)
+    assert.deepEqual(optOutAds.dataLayer[2], ['consent', 'update', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    }])
+  })
+
+  test('ensureAdSenseLoaded skips noindex 404 documents', () => withBrowserMocks(() => {
+    const elements = []
+    globalThis.document = {
+      querySelector: (selector) => (selector.includes('noindex') ? { content: 'noindex' } : null),
+      createElement: (tag) => ({ tag, addEventListener: () => {} }),
+      head: { appendChild: (element) => elements.push(element) },
+    }
+    ensureAdSenseLoaded()
+    assert.equal(elements.length, 0)
+  }))
 }

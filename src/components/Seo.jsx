@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { ensureAdSenseLoaded } from '@/utils/loadAdSense.js'
 import logger from '@/utils/logger'
 
 const PAGE_HEAD_SELECTOR = 'link[rel="canonical"],link[rel="alternate"][hreflang],meta[name="description"],meta[name="robots"],meta[name="googlebot"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]'
@@ -134,11 +135,14 @@ export default function Seo({ title, lang = 'en', description, noindex }) {
         } else if (robotsMeta.getAttribute('content') !== 'noindex') {
           robotsMeta.setAttribute('content', 'noindex')
         }
-      } else if (robotsMeta) {
-        const content = String(robotsMeta.getAttribute('content') || '').toLowerCase()
-        if (content.includes('noindex')) {
-          robotsMeta.remove()
+      } else {
+        if (robotsMeta) {
+          const content = String(robotsMeta.getAttribute('content') || '').toLowerCase()
+          if (content.includes('noindex')) {
+            robotsMeta.remove()
+          }
         }
+        ensureAdSenseLoaded()
       }
     } catch {
       // Ignore unsupported environments.
