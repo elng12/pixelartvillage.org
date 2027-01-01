@@ -3,7 +3,7 @@
 // - Applies stored opt-out preferences (never overrides EEA regional denied defaults with legacy grants)
 // - Watches consent updates to load optional scripts
 
-import { cancelAdSenseLoad, ensureAdSenseLoaded } from './utils/loadAdSense.js'
+import { cancelAdSenseLoad, ensureAdSenseLoaded, scheduleAdSenseLoad } from './utils/loadAdSense.js'
 import { ensureClarityLoaded } from './clarity-init.js'
 import { ensureGaLoaded } from './ga-init.js'
 import { ensureGtmLoaded, insertGtmNoScript } from './gtm-init.js'
@@ -123,27 +123,34 @@ watchConsentUpdates()
 scanExistingDataLayer()
 
 // Apply stored opt-out choices when /consent-default.js did not run and no CMP is detected.
+let adOptedOut = false
 try {
-  if (!hasConsentManager() && !window.__pvSavedConsentApplied) {
-    const saved = readConsentChoice()
-    if (saved) {
-      const optOut = {}
-      if (saved.analytics === false) optOut.analytics_storage = 'denied'
-      if (saved.advertising === false) {
-        optOut.ad_storage = 'denied'
-        optOut.ad_user_data = 'denied'
-        optOut.ad_personalization = 'denied'
-      }
-      if (Object.keys(optOut).length > 0) {
-        try {
-          const gtag = window.gtag || (function(){ window.dataLayer = window.dataLayer || []; return function(){ window.dataLayer.push(arguments) } })()
-          gtag('consent', 'update', optOut)
-        } catch { /* no-op */ }
-        applyConsentUpdate(optOut)
-      }
+  const saved = readConsentChoice()
+  adOptedOut = saved?.advertising === false
+  if (!hasConsentManager() && !window.__pvSavedConsentApplied && saved) {
+    const optOut = {}
+    if (saved.analytics === false) optOut.analytics_storage = 'denied'
+    if (saved.advertising === false) {
+      optOut.ad_storage = 'denied'
+      optOut.ad_user_data = 'denied'
+      optOut.ad_personalization = 'denied'
+    }
+    if (Object.keys(optOut).length > 0) {
+      try {
+        const gtag = window.gtag || (function(){ window.dataLayer = window.dataLayer || []; return function(){ window.dataLayer.push(arguments) } })()
+        gtag('consent', 'update', optOut)
+      } catch { /* no-op */ }
+      applyConsentUpdate(optOut)
     }
   }
 } catch { /* no-op */ }
+
+// Load AdSense + Google certified CMP for all non-opt-out visitors on first user interaction (0ms)
+// or post-load fallback so non-EEA users are no longer blocked by a custom consent banner while
+// keeping initial hydration TBT within budget.
+if (!adOptedOut) {
+  try { scheduleAdSenseLoad({ delayMs: 6500 }) } catch { /* no-op */ }
+}
 
 // GitHub Pages SPA fallback: if 404.html redirected here with ?p=/x&q=query#hash, fix the URL
 try {

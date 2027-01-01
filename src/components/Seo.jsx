@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { readConsentChoice } from '@/utils/consent.js'
 import { ensureAdSenseLoaded } from '@/utils/loadAdSense.js'
 import logger from '@/utils/logger'
 
@@ -142,7 +143,9 @@ export default function Seo({ title, lang = 'en', description, noindex }) {
             robotsMeta.remove()
           }
         }
-        ensureAdSenseLoaded()
+        if (window.__adsenseBlockedByNoindex && readConsentChoice()?.advertising !== false) {
+          ensureAdSenseLoaded()
+        }
       }
     } catch {
       // Ignore unsupported environments.

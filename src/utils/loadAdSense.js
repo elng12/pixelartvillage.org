@@ -1,4 +1,5 @@
-// 动态加载 Google AdSense Auto Ads 脚本（基于同意后）
+// 动态加载 Google AdSense Auto Ads + Funding Choices CMP 脚本
+// 首次用户交互立即（0ms）加载，无交互时在页面加载后兜底加载，避免阻塞首屏水合 TBT
 // 幂等：若已加载则不重复注入
 
 let cancelScheduledLoad = null
@@ -10,7 +11,11 @@ export function cancelAdSenseLoad() {
 export function ensureAdSenseLoaded() {
   try {
     if (window.__adsenseLoaded) return
-    if (document.querySelector('meta[name="robots"][content*="noindex"]')) return
+    if (document.querySelector('meta[name="robots"][content*="noindex"]')) {
+      window.__adsenseBlockedByNoindex = true
+      return
+    }
+    window.__adsenseBlockedByNoindex = false
     // 已经存在 adsbygoogle 全局变量也视为已加载
     if (window.adsbygoogle && Array.isArray(window.adsbygoogle)) {
       window.__adsenseLoaded = true
@@ -43,7 +48,7 @@ function ensurePreconnect(href) {
   } catch { /* no-op */ }
 }
 
-export function scheduleAdSenseLoad({ delayMs = 4000 } = {}) {
+export function scheduleAdSenseLoad({ delayMs = 6500 } = {}) {
   try {
     if (window.__adsenseLoaded || window.__adsenseLoadScheduled) return
     window.__adsenseLoadScheduled = true
@@ -51,8 +56,6 @@ export function scheduleAdSenseLoad({ delayMs = 4000 } = {}) {
     let timer = null
     let loadTimer = null
     let loadListener = null
-    let pageLoaded = document.readyState === 'complete'
-    let pendingInteraction = false
     const cleanup = () => {
       if (timer) clearTimeout(timer)
       if (loadTimer) clearTimeout(loadTimer)
@@ -60,6 +63,7 @@ export function scheduleAdSenseLoad({ delayMs = 4000 } = {}) {
       window.removeEventListener('pointerdown', onInteract)
       window.removeEventListener('touchstart', onInteract)
       window.removeEventListener('keydown', onInteract)
+      window.removeEventListener('mousemove', onInteract)
       if (loadListener) window.removeEventListener('load', loadListener)
     }
     const trigger = () => {
@@ -77,29 +81,21 @@ export function scheduleAdSenseLoad({ delayMs = 4000 } = {}) {
       cancelScheduledLoad = null
       window.__adsenseLoadScheduled = false
     }
-    const scheduleInteractionLoad = () => {
+    const onInteract = () => {
       if (settled) return
-      if (!pageLoaded) {
-        pendingInteraction = true
-        return
-      }
       ensurePreconnect('https://pagead2.googlesyndication.com')
       ensurePreconnect('https://securepubads.g.doubleclick.net')
       if (timer) clearTimeout(timer)
-      timer = setTimeout(trigger, 600)
-    }
-    const onInteract = () => {
-      scheduleInteractionLoad()
+      timer = setTimeout(trigger, 0)
     }
     window.addEventListener('scroll', onInteract, { passive: true })
     window.addEventListener('pointerdown', onInteract, { passive: true })
     window.addEventListener('touchstart', onInteract, { passive: true })
     window.addEventListener('keydown', onInteract)
+    window.addEventListener('mousemove', onInteract, { passive: true })
 
     const scheduleFallback = () => {
       if (settled) return
-      ensurePreconnect('https://pagead2.googlesyndication.com')
-      ensurePreconnect('https://securepubads.g.doubleclick.net')
       loadTimer = setTimeout(trigger, delayMs)
     }
 
@@ -107,12 +103,6 @@ export function scheduleAdSenseLoad({ delayMs = 4000 } = {}) {
       scheduleFallback()
     } else {
       loadListener = () => {
-        pageLoaded = true
-        if (pendingInteraction) {
-          pendingInteraction = false
-          scheduleInteractionLoad()
-          return
-        }
         scheduleFallback()
       }
       window.addEventListener('load', loadListener, { once: true })
