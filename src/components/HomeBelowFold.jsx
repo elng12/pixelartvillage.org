@@ -82,7 +82,7 @@ export default function HomeBelowFold({ spanishHome = false }) {
                   </p>
                 </Link>
                 <a
-                  href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=home&utm_campaign=explore_card"
+                  href="https://sprite.pixelartvillage.org/"
                   target="_blank"
                   rel="noopener"
                   data-testid="home-explore-ai-sprite-card"

@@ -1,5 +1,10 @@
 # Pixel Art Village 迭代记录
 
+## 2027-01-01 清理全站指向子站 `sprite.pixelartvillage.org` 的 UTM 参数（独立干净工作树）
+
+- 基于 2027-01-01 GSC 11 月 vs 12 月复查与哥飞 SEO Agent 两轮讨论共识：全站页头导航、页脚及页内导流链接指向子站 `sprite.pixelartvillage.org` 时附带了 `utm_source`/`utm_medium`/`utm_campaign`/`utm_content` 参数，GSC 中已出现带参地址 `https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=header&utm_campaign=nav_ai_sprite` 获得 1,096 次曝光（0 点击、均排 5.3），存在与子站规范首页重复收录及归因混淆风险。实测确认子站自身干净首页与带参页均已返回 `<link rel="canonical" href="https://sprite.pixelartvillage.org/">`。
+- 严格最小范围：将 `src/components/Header.jsx`（桌面与移动端导航）、`src/components/Footer.jsx`、`src/components/HomeBelowFold.jsx`、`src/components/Editor.jsx`（同步移除不再使用的 `useLocation` 与 `editorContentSlug`）、`src/components/GifToSpriteSheetTool.jsx`、`src/components/PseoPage.jsx`（`photo-to-sprite-converter` 与 `gif-to-pixel-art` 两处 CTA）及 `src/content/pseo-pages.en.json`（`gif-to-sprite-sheet` FAQ `linkUrl`）共 9 处子站链接统一改为纯净地址 `https://sprite.pixelartvillage.org/`，并在 `tests/pages.spec.js` 新增全站子站纯净链接回归断言。完全不动任何页面 SEO 标题/描述、H1、canonical、hreflang、正文文案或外部目录徽章链接。
+
 ## 2026-12-31 瑞典语首页 `/sv/` 残留中文、英文与品牌名清理（独立干净工作树）
 
 - 基于 2026-12-31 日报巡检复核，确认 `/sv/` 首屏与 SEO 标签已在 2026-12-30 上线，但线上仍残留 1 句中文（`paletteManager.importDescSuffix`）、多处漏翻英文（`features.live.desc`、`how.steps.adjust.desc`、`footer.tools`、`footer.links.how`、`tool.ariaUpload`、`adjustments.pixelSize`、`adjustments.autoPalette`、`lang.title`、`preview.alt`、`preview.processing`）及不统一/直译品牌名（`pixelkonstby`、`Image Village`、`pixel Village`、`pixelart Village`、`pixel art Village`）。

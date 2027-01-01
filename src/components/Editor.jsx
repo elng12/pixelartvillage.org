@@ -1,6 +1,6 @@
 import logger from '@/utils/logger'
 import { useMemo, useEffect, useRef, useReducer, useCallback, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocaleContext } from '@/hooks/useLocaleContext';
 import { useImageProcessor } from '../hooks/useImageProcessor';
@@ -17,7 +17,6 @@ import { clampZoom, snapZoom } from '../utils/zoom-utils';
 function Editor({ image, fixedOutput: requestedFixedOutput, initialPreset = null, title, mobileFlow = false }) {
   const { t } = useTranslation()
   const { currentLocale } = useLocaleContext()
-  const location = useLocation()
   const IS_E2E = String(import.meta.env.VITE_E2E) === '1'
   const fixedOutput = useMemo(() => {
     const width = Number(requestedFixedOutput?.width)
@@ -298,14 +297,7 @@ function Editor({ image, fixedOutput: requestedFixedOutput, initialPreset = null
     setHasDownloaded(false)
   }, [image])
 
-  const editorContentSlug = useMemo(() => {
-    const cleaned = String(location.pathname || '').replace(/^\/+|\/+$/g, '')
-    if (!cleaned) return 'home'
-    const parts = cleaned.split('/')
-    return parts[parts.length - 1] || 'home'
-  }, [location.pathname])
-
-  const postDownloadSpriteUrl = `https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=editor&utm_campaign=post_download&utm_content=${encodeURIComponent(editorContentSlug)}`
+  const postDownloadSpriteUrl = 'https://sprite.pixelartvillage.org/'
 
   const handleExportPaletteLibrary = useCallback(() => ({
     fileName: buildCustomPaletteLibraryFilename(),

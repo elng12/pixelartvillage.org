@@ -124,4 +124,30 @@ test.describe('Static pages visibility', () => {
       await expect(page.locator('footer .footer-badge-scroller')).toHaveCount(0)
     }
   })
+
+  test('SpriteVillage subdomain links use clean canonical URL without UTM parameters', async ({ page }) => {
+    const cleanUrl = 'https://sprite.pixelartvillage.org/'
+
+    await page.goto('/')
+    await expect(page.getByTestId('header-ai-sprite-link')).toHaveAttribute('href', cleanUrl)
+    await expect(page.getByTestId('home-explore-ai-sprite-card')).toHaveAttribute('href', cleanUrl)
+    await expect(page.locator('footer a[href*="sprite.pixelartvillage.org"]')).toHaveAttribute('href', cleanUrl)
+    await expect(page.locator('a[href*="sprite.pixelartvillage.org"][href*="utm_"]')).toHaveCount(0)
+
+    await page.goto('/converter/photo-to-sprite-converter/')
+    await expect(page.getByTestId('spritevillage-bridge-cta').locator('a')).toHaveAttribute('href', cleanUrl)
+    await expect(page.locator('a[href*="sprite.pixelartvillage.org"][href*="utm_"]')).toHaveCount(0)
+
+    await page.goto('/converter/gif-to-pixel-art/')
+    await expect(page.getByTestId('spritevillage-bridge-cta').locator('a[href*="sprite.pixelartvillage.org"]')).toHaveAttribute('href', cleanUrl)
+    await expect(page.locator('a[href*="sprite.pixelartvillage.org"][href*="utm_"]')).toHaveCount(0)
+
+    await page.goto('/converter/gif-to-sprite-sheet/')
+    await expect(page.getByTestId('spritevillage-ai-callout').locator('a')).toHaveAttribute('href', cleanUrl)
+    await expect(page.locator('a[href*="sprite.pixelartvillage.org"][href*="utm_"]')).toHaveCount(0)
+
+    await page.goto('/de/')
+    await expect(page.locator('footer a[href*="sprite.pixelartvillage.org"]')).toHaveAttribute('href', cleanUrl)
+    await expect(page.locator('a[href*="sprite.pixelartvillage.org"][href*="utm_"]')).toHaveCount(0)
+  })
 })

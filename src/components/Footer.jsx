@@ -205,7 +205,7 @@ function Footer({ copy, showBadges = false }) {
                 <li><FooterToolLink to="/converter/16x16-pixel-art/">{linkLabel('pixel16x16')}</FooterToolLink></li>
                 <li>
                   <a
-                    href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=footer&utm_campaign=brand_ai_sprite"
+                    href="https://sprite.pixelartvillage.org/"
                     target="_blank"
                     rel="noopener"
                     className="hover:text-white"

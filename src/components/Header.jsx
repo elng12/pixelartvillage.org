@@ -105,7 +105,7 @@ function Header() {
               </LocalizedLink>
               {currentLocale === 'en' ? (
                 <a
-                  href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=header&utm_campaign=nav_ai_sprite"
+                  href="https://sprite.pixelartvillage.org/"
                   target="_blank"
                   rel="noopener"
                   data-testid="header-ai-sprite-link"
@@ -163,7 +163,7 @@ function Header() {
               </LocalizedLink>
               {currentLocale === 'en' ? (
                 <a
-                  href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=header&utm_campaign=nav_ai_sprite"
+                  href="https://sprite.pixelartvillage.org/"
                   target="_blank"
                   rel="noopener"
                   onClick={() => setMobileOpen(false)}

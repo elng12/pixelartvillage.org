@@ -541,7 +541,7 @@ export default function GifToSpriteSheetTool({ h1, heroSubtitle }) {
               </p>
             </div>
             <a
-              href="https://sprite.pixelartvillage.org/?utm_source=pixelartvillage&utm_medium=converter&utm_campaign=gif_to_sprite_sheet"
+              href="https://sprite.pixelartvillage.org/"
               target="_blank"
               rel="noopener"
               className="shrink-0 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
