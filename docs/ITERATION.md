@@ -1,5 +1,15 @@
 # Pixel Art Village 迭代记录
 
+## 2027-01-02 英文首页 `/` 接入一键试玩样图按钮（独立干净工作树，已正式发布）
+
+- 基于 28 天 GSC 数据（英文首页 `/` 2,565 点击、84,253 曝光）、哥飞 SEO Agent 会诊排序与 Codex 开工前及上线前两轮只读审查（采纳全部有效发现：按样图配置非 1 默认像素预设、首页局部状态隔离防串台、仅英文首页显式启用样图预解码 + 15 秒超时兜底 + 卸载保护，避免影响既有转换器同步逻辑）：复用现有 `ToolSection` `exampleImages` 能力与站内已有轻量化素材，仅给英文首页 `/` 接入 3 个纯文字一键试玩样图按钮（点击后才加载图片，零首屏 LCP 负担）。
+- 严格最小范围：
+  - `src/App.jsx`：仅英文首页 `/` 在无已加载图片时向 `<ToolSection>` 传入 `Photo sample`（`/photo-sunflower-source.jpg`，`pixelSize: 12`）、`Transparent PNG`（`/png-example-source.png`，`pixelSize: 8`）、`Game sprite`（`/sprite-mana-source.png`，`pixelSize: 6`）、现成文案键 `home.examplesLabel` 与 `preloadExamples={isEnglishHome}`；试玩样图保存在 `Home()` 局部状态中，离开首页自动清空、不污染转换器页，用户上传本地文件时自动切回全局上传与默认 `pixelSize: 1`；
+  - `src/components/ToolSection.jsx`：新增默认关闭的 `preloadExamples` 开关，仅英文首页显式启用样图预加载解码、15 秒超时兜底与卸载保护（加载失败或超时时保留试玩按钮并展示现成错误提示），其余调用方完全保持原有同步逻辑；
+  - `tests/pages.spec.js`：更新首条首页用例标题并新增英文首页样图试玩、弱网失败重试、像素预设 `12`、跨页不串台与非英文首页 `/ko/` 零样图按钮回归用例。
+  - 完全不动广告/Consent/GA、不动任何页面的 SEO 标题/描述/H1/canonical/hreflang/JSON-LD、不动非英文首页与转换器内容。
+- 本地隔离验收（Node 20.19.0，`release/home-samples-20270102` 基于最新 `origin/main` `ed8077d`）：`lint`、`typecheck`、生产模式 `NODE_ENV=production VITE_E2E=0 VITE_ENABLE_ANALYTICS=0 npm run build`（含 `validate-page-ownership`、`seo-check`、`verify:dist`、`verify-cache-redirects`）与 `sitemap:verify` 全过，已回滚 `prebuild` 自动重生成的 6 个无关产物；`dist/index.html` 确认 `title`（48 字符）与 `meta description`（153 字符）零变动且零 SSR Suspense 报错；干净生产产物上运行 Playwright `upload-readiness.spec.js`（17/17）及 `pages.spec.js` 目标与核心回归（4/4）共 21/21 零重试通过（注：`pages.spec.js:23` 为 `origin/main` 既有旧断言，因 2026-12-30 `jpg-to-pixel-art` H1 升级未同步导致，本轮不顺手越界修改）；Orca 内置浏览器桌面 `1440×900` 与手机 `390×844` 实测 3 张样图均正常像素化出图（`pixelSize` 分别为 `12/8/6`）、主上传按钮均在首屏内、零横向溢出、零控制台报错，已逐张目视检查双端截图。
+
 ## 2027-01-02 英文博客正文 21 条内链改指首页并分散锚文本（独立干净工作树，第 1 批）
 
 - 基于 2027-01-02 现网 HTML 内链核查与哥飞 SEO Agent 会诊结论：全站 10 篇英文博客正文共 21 条精准关键词内链此前全部指向均排 33.8（美区 41.3、仅 4 点击）的 `/converter/image-to-pixel-art/`，而美区占全站 74% 点击、主词 `image to pixel art` 均排 5.6 的首页 `/` 在博客正文中的精准锚文本内链为 0。为避免影响 12-30 改版及 01-01 AdSense 止漏观察期，按单一内容源拆分第 1 批执行，暂不动转换器页、页脚与 301。

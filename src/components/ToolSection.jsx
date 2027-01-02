@@ -30,6 +30,53 @@ function normalizeImageType(file) {
   return EXTENSION_TO_MIME[ext] || '';
 }
 
+const EXAMPLE_LOAD_TIMEOUT_MS = 15000;
+
+function preloadExampleImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    let settled = false;
+    let timeoutId = null;
+    const finish = (error) => {
+      if (settled) return;
+      settled = true;
+      if (timeoutId !== null) clearTimeout(timeoutId);
+      img.onload = null;
+      img.onerror = null;
+      if (error) {
+        img.src = '';
+        reject(error);
+      } else {
+        resolve();
+      }
+    };
+    const handleLoad = async () => {
+      try {
+        if (typeof img.decode === 'function') {
+          await img.decode();
+        }
+      } catch {
+        // Some browsers reject decode() on cached images; rely on natural dimensions below.
+      }
+      if ((img.naturalWidth || 0) > 0 && (img.naturalHeight || 0) > 0) {
+        finish(null);
+      } else {
+        finish(new Error('Example image decoded with empty dimensions'));
+      }
+    };
+    timeoutId = setTimeout(() => {
+      finish(new Error(`Timed out loading example image: ${src}`));
+    }, EXAMPLE_LOAD_TIMEOUT_MS);
+    img.onload = handleLoad;
+    img.onerror = () => finish(new Error(`Failed to load example image: ${src}`));
+    img.src = src;
+    if (img.complete && (img.naturalWidth || 0) > 0) {
+      handleLoad();
+    }
+  });
+}
+
 function ToolSection({
   onImageUpload,
   headingLevel = 'h1',
@@ -56,6 +103,7 @@ function ToolSection({
   exampleImages = [],
   exampleLabel,
   exampleHint,
+  preloadExamples = false,
   compact = false,
   variant = 'default',
 }) {
@@ -65,11 +113,16 @@ function ToolSection({
   const [error, setError] = useState('');
   const [isPreparing, setIsPreparing] = useState(false);
   const [isInteractive, setIsInteractive] = useState(false);
+  const isMountedRef = useRef(true);
   const isUploadDisabled = !isInteractive || isPreparing;
 
   // SSR controls stay disabled until hydration has committed their handlers.
   useEffect(() => {
+    isMountedRef.current = true;
     setIsInteractive(true);
+    return () => {
+      isMountedRef.current = false;
+    };
   }, []);
 
   const lastUrlRef = useRef(null);
@@ -189,16 +242,38 @@ function ToolSection({
     }
   }, [isUploadDisabled, log, onImageUpload, revokeLastObjectUrl, t]);
 
-  const handleExampleSelect = useCallback((example) => {
+  const handleExampleSelect = useCallback(async (example) => {
     if (isUploadDisabled || !example?.src) return
     setError('')
-    revokeLastObjectUrl()
-    onImageUpload(example.src)
-    log('example-select', { id: example.id, src: example.src })
-    if (uploadLiveRef.current) {
-      uploadLiveRef.current.textContent = t('upload.selectedExample', { name: example.label })
+    if (!preloadExamples) {
+      revokeLastObjectUrl()
+      onImageUpload(example.src)
+      log('example-select', { id: example.id, src: example.src })
+      if (uploadLiveRef.current) {
+        uploadLiveRef.current.textContent = t('upload.selectedExample', { name: example.label })
+      }
+      return
     }
-  }, [isUploadDisabled, log, onImageUpload, revokeLastObjectUrl, t])
+    setIsPreparing(true)
+    try {
+      await preloadExampleImage(example.src)
+      if (!isMountedRef.current) return
+      revokeLastObjectUrl()
+      onImageUpload(example.src)
+      log('example-select', { id: example.id, src: example.src })
+      if (uploadLiveRef.current) {
+        uploadLiveRef.current.textContent = t('upload.selectedExample', { name: example.label })
+      }
+    } catch (e) {
+      if (!isMountedRef.current) return
+      setError(t('errors.prepareFail'))
+      log('example-select:error', { id: example.id, src: example.src, message: e?.message })
+    } finally {
+      if (isMountedRef.current) {
+        setIsPreparing(false)
+      }
+    }
+  }, [isUploadDisabled, log, onImageUpload, preloadExamples, revokeLastObjectUrl, t])
 
   const handleDrop = useCallback((e) => {
     e.preventDefault();

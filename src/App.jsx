@@ -17,6 +17,26 @@ import { buildLocalizedPath, extractLocaleFromPath, RUNTIME_LANGS } from '@/util
 import { getDeferredUiComponent } from './deferredUi.js'
 import { getDeferredRoutePage } from './routePages.js'
 const Editor = lazy(() => import('./components/Editor'))
+const HOME_EXAMPLE_IMAGES = [
+  {
+    id: 'home-photo',
+    label: 'Photo sample',
+    src: '/photo-sunflower-source.jpg',
+    preset: { pixelSize: 12 },
+  },
+  {
+    id: 'home-png',
+    label: 'Transparent PNG',
+    src: '/png-example-source.png',
+    preset: { pixelSize: 8 },
+  },
+  {
+    id: 'home-sprite',
+    label: 'Game sprite',
+    src: '/sprite-mana-source.png',
+    preset: { pixelSize: 6 },
+  },
+]
 const FOOTER_SHELL_STYLE = {
   contentVisibility: 'auto',
   containIntrinsicSize: '720px',
@@ -47,12 +67,28 @@ function useAppOutletContext() {
 function Home() {
   const { t } = useTranslation()
   const { uploadedImage, setUploadedImage, currentLocale } = useAppOutletContext()
+  const [sampleImage, setSampleImage] = useState(null)
   const IS_E2E = String(import.meta.env.VITE_E2E) === '1'
+  const isEnglishHome = currentLocale === CANONICAL_LOCALE
+  const activeSample = isEnglishHome ? sampleImage : null
+  const activeImage = uploadedImage || activeSample?.src || null
   const canonical =
-    currentLocale === CANONICAL_LOCALE
+    isEnglishHome
       ? 'https://pixelartvillage.org/'
       : `https://pixelartvillage.org/${currentLocale}/`
   const hreflangLinks = generateHreflangLinks('/')
+
+  const handleHomeImageUpload = (src) => {
+    const matchedSample = isEnglishHome
+      ? HOME_EXAMPLE_IMAGES.find((item) => item.src === src) || null
+      : null
+    if (matchedSample) {
+      setSampleImage(matchedSample)
+      return
+    }
+    setSampleImage(null)
+    setUploadedImage(src)
+  }
 
   return (
     <>
@@ -64,16 +100,23 @@ function Home() {
         lang={currentLocale}
       />
       <ToolSection
-        onImageUpload={setUploadedImage}
-        enablePaste={!uploadedImage}
+        onImageUpload={handleHomeImageUpload}
+        enablePaste={!activeImage}
         titleText={t('home.heroTitle')}
         subtitleText={t('home.heroSubtitle')}
         subtitleText2={t('home.heroSubtitle2')}
         supportsText={t('home.entrySupports')}
+        exampleImages={isEnglishHome && !activeImage ? HOME_EXAMPLE_IMAGES : []}
+        exampleLabel={isEnglishHome ? t('home.examplesLabel') : undefined}
+        preloadExamples={isEnglishHome}
       />
-      {(uploadedImage || IS_E2E) ? (
+      {(activeImage || IS_E2E) ? (
         <Suspense fallback={null}>
-          <Editor image={uploadedImage} />
+          <Editor
+            key={activeSample ? activeSample.id : 'user-upload'}
+            image={activeImage}
+            initialPreset={activeSample?.preset || null}
+          />
         </Suspense>
       ) : null}
       <DeferredUi name="HomeBelowFold" spanishHome={currentLocale === 'es'} />

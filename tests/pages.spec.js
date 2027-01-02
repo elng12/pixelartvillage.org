@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Static pages visibility', () => {
-  test('Home page keeps upload flow without sample shortcut buttons', async ({ page }) => {
+  test('Home page keeps upload flow and header feedback link', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByTestId('upload-zone')).toBeVisible()
     await expect(page.getByTestId('choose-file-btn')).toBeVisible()
@@ -149,5 +149,43 @@ test.describe('Static pages visibility', () => {
     await page.goto('/de/')
     await expect(page.locator('footer a[href*="sprite.pixelartvillage.org"]')).toHaveAttribute('href', cleanUrl)
     await expect(page.locator('a[href*="sprite.pixelartvillage.org"][href*="utm_"]')).toHaveCount(0)
+  })
+
+  test('english homepage sample buttons open pixelated editor locally, recover on error, and stay off non-English homes', async ({ page }) => {
+    await page.route(/googletagmanager|google-analytics|clarity\.ms|googlesyndication|doubleclick/, (route) => route.abort())
+
+    await page.goto('/')
+    const photoBtn = page.getByTestId('example-btn-home-photo')
+    const pngBtn = page.getByTestId('example-btn-home-png')
+    const spriteBtn = page.getByTestId('example-btn-home-sprite')
+
+    await expect(photoBtn).toBeVisible()
+    await expect(pngBtn).toBeVisible()
+    await expect(spriteBtn).toBeVisible()
+
+    // Error recovery: network failure keeps sample buttons visible and shows alert error
+    await page.route('**/photo-sunflower-source.jpg', (route) => route.abort())
+    await photoBtn.click()
+    await expect(page.locator('[data-testid="upload-zone"] [role="alert"]')).toBeVisible()
+    await expect(photoBtn).toBeVisible()
+    await expect(photoBtn).toBeEnabled()
+    await page.unroute('**/photo-sunflower-source.jpg')
+
+    // Retry succeeds with pixelated preset (pixelSize=12) rather than raw pixelSize=1
+    await photoBtn.click()
+    const previewImg = page.locator('[data-testid="preview-container"] img')
+    await expect(previewImg).toHaveAttribute('src', /^data:image\/png/)
+    await expect(page.getByTestId('preview-container')).toHaveAttribute('aria-busy', 'false')
+    await expect(page.locator('#pixel-size-slider')).toHaveValue('12')
+    await expect(photoBtn).toHaveCount(0)
+
+    // Navigating to a converter route must not inherit the homepage sample
+    await page.locator('footer a[href="/converter/photo-to-sprite-converter/"]').first().click()
+    await expect(page).toHaveURL(/\/converter\/photo-to-sprite-converter\/?$/)
+    await expect(page.getByTestId('example-btn-demo-sprite')).toBeVisible()
+
+    // Non-English homepages must not render English sample buttons
+    await page.goto('/ko/')
+    await expect(page.locator('[data-testid^="example-btn-"]')).toHaveCount(0)
   })
 })
