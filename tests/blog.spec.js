@@ -331,7 +331,7 @@ test('blog tutorial renders structured headings and main converter link', async 
   ).toBeVisible()
 
   const converterLink = page.getByRole('link', { name: 'Image to Pixel Art Converter' }).first()
-  await expect(converterLink).toHaveAttribute('href', '/converter/image-to-pixel-art/')
+  await expect(converterLink).toHaveAttribute('href', '/')
   await expect(page.getByText('## Before you start')).toHaveCount(0)
 })
 
@@ -348,7 +348,7 @@ test('comparison article keeps comparison intent and links to the main converter
 
   await expect(
     page.getByRole('link', { name: 'Image to Pixel Art Converter' }).first()
-  ).toHaveAttribute('href', '/converter/image-to-pixel-art/')
+  ).toHaveAttribute('href', '/')
   await expect(page.locator('main table')).toHaveCount(0)
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://pixelartvillage.org/blog-og/best-pixel-art-converters-compared-2025.png')
 })

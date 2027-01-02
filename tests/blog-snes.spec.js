@@ -44,7 +44,7 @@ for (const javaScriptEnabled of [false, true]) {
         await expect(article).toContainText('Choose PNG and Pixel size under Export size')
         await expect(article).toContainText('Wait for the preview to finish updating before downloading')
         await expect(article.getByRole('link', { name: 'Photo to Pixel Art example', exact: true })).toHaveAttribute('href', '/converter/photo-to-pixel-art/')
-        await expect(article.getByRole('link', { name: 'Image to Pixel Art Converter', exact: true }).first()).toHaveAttribute('href', '/converter/image-to-pixel-art/')
+        await expect(article.getByRole('link', { name: 'Image to Pixel Art Converter', exact: true }).first()).toHaveAttribute('href', '/')
         for (const href of await article.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')).filter(href => href.startsWith('/')))) {
           expect((await request.get(href)).status(), `Article link ${href}`).toBe(200)
         }

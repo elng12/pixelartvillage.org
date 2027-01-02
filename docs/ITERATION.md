@@ -1,5 +1,10 @@
 # Pixel Art Village 迭代记录
 
+## 2027-01-02 英文博客正文 21 条内链改指首页并分散锚文本（独立干净工作树，第 1 批）
+
+- 基于 2027-01-02 现网 HTML 内链核查与哥飞 SEO Agent 会诊结论：全站 10 篇英文博客正文共 21 条精准关键词内链此前全部指向均排 33.8（美区 41.3、仅 4 点击）的 `/converter/image-to-pixel-art/`，而美区占全站 74% 点击、主词 `image to pixel art` 均排 5.6 的首页 `/` 在博客正文中的精准锚文本内链为 0。为避免影响 12-30 改版及 01-01 AdSense 止漏观察期，按单一内容源拆分第 1 批执行，暂不动转换器页、页脚与 301。
+- 严格最小范围：仅修改 `src/content/blog-posts.en.json` 中 10 篇英文博客正文的全部 21 条 `[Image to Pixel Art Converter](/converter/image-to-pixel-art/)` 为指向干净首页 `/` 且自然分散锚文本（`Image to Pixel Art Converter` 7 条、`pixel art converter` 7 条、`image to pixel art` 7 条），同步更新 `tests/blog.spec.js` 与 `tests/blog-snes.spec.js` 对应 3 处回归断言。完全不动任何页面 SEO 标题/描述、H1、canonical、hreflang、转换器页、页脚或多语种博客。
+
 ## 2027-01-01 修复 AdSense 非欧洲流量拦截与 8 秒加载延迟（独立干净工作树）
 
 - 基于 2027-01-01 AdSense 实测数据（7 天 1,596 PV / 1,839 展示 / $2.33）、同期 GSC 流量（7 天 4,018 点击，前 8 国家中非欧洲占比超 80%）及哥飞 SEO Agent 会诊结论，确认主要收入漏损来自两处前端拦截：① `public/consent-default.js` 与 `src/consent-init.js` 对全球访客默认 `ad_storage: 'denied'` 且在点击自制底部横幅前不加载 `adsbygoogle.js`；② `src/utils/loadAdSense.js` 对已同意用户仍追加 8 秒加载延迟。上线前已在 AdSense 后台实核 `pixelartvillage.org` 的「欧洲法规」Google 认证 CMP 消息处于已发布开启状态（支持 32 语种）。

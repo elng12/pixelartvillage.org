@@ -15,7 +15,7 @@
       "",
       "If you need the quick numbers first, a `4x6` photo usually looks best at `1200 x 1800` pixels for a sharp `300 PPI` print. Banners are different: the right size depends on whether you are designing for the web, social media, or a large printed display. The safest choice always starts with the final use.",
       "",
-      "If you want the bigger picture first, read [What Is Resolution in Pixels?](/blog/what-is-resolution-in-pixels/) and [What Does 96 Pixels Per Inch Really Mean?](/blog/what-does-96-pixels-per-inch-really-mean/). If you are comparing source images before conversion, the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) is a practical way to see how different starting sizes behave.",
+      "If you want the bigger picture first, read [What Is Resolution in Pixels?](/blog/what-is-resolution-in-pixels/) and [What Does 96 Pixels Per Inch Really Mean?](/blog/what-does-96-pixels-per-inch-really-mean/). If you are comparing source images before conversion, the [Image to Pixel Art Converter](/) is a practical way to see how different starting sizes behave.",
       "",
       "## Quick answer: How many pixels do you need for a 4x6 photo or banner?",
       "",
@@ -149,7 +149,7 @@
       "",
       "The most useful rule is simple: choose pixel dimensions based on the final use, not guesswork. A 4x6 print has a pretty clear target, but banners need context before the number means anything. Once you know where the image will live, the right size becomes much easier to calculate.",
       "",
-      "If you want to compare how different source sizes hold up before you export or convert an image, test them inside the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and check which version stays cleanest."
+      "If you want to compare how different source sizes hold up before you export or convert an image, test them inside the [image to pixel art](/) converter and check which version stays cleanest."
     ]
   },
   {
@@ -168,7 +168,7 @@
       "",
       "If you need the quick answer, `96 pixels per inch` means one inch of display or print space uses 96 pixels from the image file. It is a density setting, not the same thing as the image's full size. That is why `96 PPI` alone cannot tell you whether an image is large enough for print or sharp enough on screen.",
       "",
-      "For the broader basics, start with [What Is Resolution in Pixels?](/blog/what-is-resolution-in-pixels/). If you are trying to size images for a print job, [How Many Pixels Do You Need for a 4x6 Photo or Banner?](/blog/how-many-pixels-do-you-need-for-a-4x6-photo-or-banner/) gives you practical targets. If you want to see how source size changes a conversion result, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/).",
+      "For the broader basics, start with [What Is Resolution in Pixels?](/blog/what-is-resolution-in-pixels/). If you are trying to size images for a print job, [How Many Pixels Do You Need for a 4x6 Photo or Banner?](/blog/how-many-pixels-do-you-need-for-a-4x6-photo-or-banner/) gives you practical targets. If you want to see how source size changes a conversion result, open the [pixel art converter](/).",
       "",
       "## Quick answer: What does 96 pixels per inch mean?",
       "",
@@ -298,7 +298,7 @@
       "",
       "The easiest way to think about `96 PPI` is this: it is a density label, not a magic quality number. If you know the pixel dimensions and the final use, you can decide whether 96 PPI is fine, too low, or not even the main thing you should care about.",
       "",
-      "If you want to test how source dimensions affect a real image workflow, try the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and compare the results after resizing."
+      "If you want to test how source dimensions affect a real image workflow, try the [image to pixel art](/) converter and compare the results after resizing."
     ]
   },
   {
@@ -318,7 +318,7 @@
       "",
       "If you are wondering how many pixels 4K and 8K actually have, the short answer is simple: `4K` is usually 3840 x 2160, and `8K` is usually 7680 x 4320. Those numbers tell you the width and height of the image or display in pixels, and they matter whenever you resize, export, print, or compare image quality.",
       "",
-      "If you want the broader background first, read [What Is Resolution in Pixels?](/blog/what-is-resolution-in-pixels/). If you are testing how source size affects a converted image, the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) is a practical place to compare results.",
+      "If you want the broader background first, read [What Is Resolution in Pixels?](/blog/what-is-resolution-in-pixels/). If you are testing how source size affects a converted image, the [image to pixel art](/) converter is a practical place to compare results.",
       "",
       "## Quick answer: How many pixels is 4K and 8K?",
       "",
@@ -445,7 +445,7 @@
       "",
       "The easiest way to think about 4K and 8K is this: they are simply pixel dimensions, and those dimensions tell you how much image data you have to work with. Once you understand that, it becomes much easier to choose the right source size before you resize, print, or convert anything.",
       "",
-      "If you want to compare how different source sizes behave in a practical workflow, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and test a few images side by side."
+      "If you want to compare how different source sizes behave in a practical workflow, open the [pixel art converter](/) and test a few images side by side."
     ]
   },
   {
@@ -464,7 +464,7 @@
       "",
       "If you are asking what resolution in pixels means, the short answer is simple: it tells you how many pixels make up an image's width and height. A file that is 1920 x 1080 has 1,920 pixels across and 1,080 pixels down. That number affects how much detail the image can hold and how cleanly it can be resized, printed, or converted.",
       "",
-      "If you want to test image size changes in a practical workflow, try the [Image to Pixel Art Converter](/converter/image-to-pixel-art/). If you are editing inside Adobe tools, [How to Make Pixel Art in Photoshop](/blog/how-to-make-pixel-art-in-photoshop/) is a useful next read.",
+      "If you want to test image size changes in a practical workflow, try the [Image to Pixel Art Converter](/). If you are editing inside Adobe tools, [How to Make Pixel Art in Photoshop](/blog/how-to-make-pixel-art-in-photoshop/) is a useful next read.",
       "",
       "## Quick answer: What is resolution in pixels?",
       "",
@@ -592,7 +592,7 @@
       "",
       "Resolution in pixels is one of the simplest image concepts, but it controls many important decisions later. If you know the width and height first, it becomes much easier to resize cleanly, choose the right canvas, and avoid muddy results.",
       "",
-      "If you want to test those ideas on a real image, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and compare how different source sizes affect the final result."
+      "If you want to test those ideas on a real image, open the [pixel art converter](/) and compare how different source sizes affect the final result."
     ]
   },
   {
@@ -611,7 +611,7 @@
       "",
       "If you want to learn how to make pixel art in Photoshop, the biggest mistake is treating it like a one-click filter. Cleaner pixel art comes from a simpler workflow: start with the right image, resize it the right way, preserve hard edges, reduce unnecessary colors, and export without adding blur.",
       "",
-      "If you want a faster browser-based workflow while you compare results, try the [Image to Pixel Art Converter](/converter/image-to-pixel-art/). For a simpler browser walkthrough, read [How to Pixelate an Image Online](/blog/how-to-pixelate-an-image/). If your result already looks soft or muddy, [How to Fix a Pixelated Image That Looks Blurry or Muddy](/blog/make-image-more-like-pixel/) is a useful companion guide. If you are comparing Photoshop against other options, see [Best Pixel Art Converters Compared (2025)](/blog/best-pixel-art-converters-compared-2025/).",
+      "If you want a faster browser-based workflow while you compare results, try the [Image to Pixel Art Converter](/). For a simpler browser walkthrough, read [How to Pixelate an Image Online](/blog/how-to-pixelate-an-image/). If your result already looks soft or muddy, [How to Fix a Pixelated Image That Looks Blurry or Muddy](/blog/make-image-more-like-pixel/) is a useful companion guide. If you are comparing Photoshop against other options, see [Best Pixel Art Converters Compared (2025)](/blog/best-pixel-art-converters-compared-2025/).",
       "",
       "## Quick answer: How to pixelate an image in Photoshop",
       "",
@@ -735,7 +735,7 @@
       "- avoid a heavy editing workflow",
       "- keep processing simple and private in the browser",
       "",
-      "If that sounds closer to what you need, try the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and compare it with your Photoshop result.",
+      "If that sounds closer to what you need, try the [pixel art converter](/) and compare it with your Photoshop result.",
       "",
       "## FAQ",
       "",
@@ -767,7 +767,7 @@
       "",
       "If you want cleaner pixel art in Photoshop, focus on the fundamentals first: choose a strong source image, resize with hard edges, simplify the detail, reduce the color count, and export carefully. The goal is not to preserve every part of the original photo. The goal is to create a result that looks intentional at a small size.",
       "",
-      "If you want a faster way to test settings before doing manual cleanup, try the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and compare the output with your Photoshop version."
+      "If you want a faster way to test settings before doing manual cleanup, try the [image to pixel art](/) converter and compare the output with your Photoshop version."
     ]
   },
   {
@@ -787,7 +787,7 @@
       "",
       "Choosing the best pixel art converter depends on what you care about most: private processing, quick browser-based testing, animation tools, or tighter control over palette and cleanup. This guide compares the tradeoffs so you can pick the right workflow for photos, sprites, icons, and retro-style artwork.",
       "",
-      "If you want to test a browser-based workflow while you read, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/). Then come back to compare it with the rest of the shortlist.",
+      "If you want to test a browser-based workflow while you read, open the [Image to Pixel Art Converter](/). Then come back to compare it with the rest of the shortlist.",
       "",
       "## What we compared",
       "",
@@ -871,7 +871,7 @@
       "",
       "## Want to test a converter right now?",
       "",
-      "If you want a fast starting point, try the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and compare the result against the other tools in this list."
+      "If you want a fast starting point, try the [pixel art converter](/) and compare the result against the other tools in this list."
     ]
   },
   {
@@ -891,7 +891,7 @@
       "",
       "SNES-style here describes visual inspiration, not a console-ready asset or an exact hardware mode. This converter simplifies a photo; it does not redraw it as hand-made pixel art.",
       "",
-      "If you want to follow along in the browser, start with the [Image to Pixel Art Converter](/converter/image-to-pixel-art/). For extra context, you can also read [How to Pixelate an Image](/blog/how-to-pixelate-an-image/) and [How to Fix a Pixelated Image That Looks Blurry or Muddy](/blog/make-image-more-like-pixel/).",
+      "If you want to follow along in the browser, start with the [Image to Pixel Art Converter](/). For extra context, you can also read [How to Pixelate an Image](/blog/how-to-pixelate-an-image/) and [How to Fix a Pixelated Image That Looks Blurry or Muddy](/blog/make-image-more-like-pixel/).",
       "",
       "## Why this workflow works",
       "",
@@ -961,7 +961,7 @@
       "",
       "## Try the full converter",
       "",
-      "When you are ready to test your own image, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and work through the same steps on a real file."
+      "When you are ready to test your own image, open the [image to pixel art](/) converter and work through the same steps on a real file."
     ]
   },
   {
@@ -978,7 +978,7 @@
     "body": [
       "A pixelated image can still look soft, muddy, or noisy even after the first conversion. Most of the time the fix is not adding more effects, but tightening the palette, protecting the silhouette, and removing anything that makes the result feel less intentional.",
       "",
-      "If you want to test these changes live, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/). If your source comes from vector artwork, the Illustrator guide at [How to Export Illustrator Artwork for Pixel Art](/blog/export-from-illustrator-image-to-pixel-art/) is a good companion read.",
+      "If you want to test these changes live, open the [image to pixel art](/) converter. If your source comes from vector artwork, the Illustrator guide at [How to Export Illustrator Artwork for Pixel Art](/blog/export-from-illustrator-image-to-pixel-art/) is a good companion read.",
       "",
       "## Start with a clean base conversion",
       "",
@@ -1032,7 +1032,7 @@
       "",
       "## Keep editing inside the converter",
       "",
-      "Try the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) when you want to test palette, size, brightness, contrast, and dithering changes on a real image."
+      "Try the [pixel art converter](/) when you want to test palette, size, brightness, contrast, and dithering changes on a real image."
     ]
   },
   {
@@ -1049,7 +1049,7 @@
     "body": [
       "Illustrator artwork often looks crisp in the editor, then turns soft after export because the raster settings were chosen for smooth graphics instead of pixel-friendly shapes. A cleaner PNG export gives you a much better starting point before you move into palette reduction and pixel cleanup.",
       "",
-      "If you want to finish the image in the browser after export, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/). If you are starting from a photo instead of vector artwork, the simpler walkthrough is [How to Pixelate an Image](/blog/how-to-pixelate-an-image/).",
+      "If you want to finish the image in the browser after export, open the [Image to Pixel Art Converter](/). If you are starting from a photo instead of vector artwork, the simpler walkthrough is [How to Pixelate an Image](/blog/how-to-pixelate-an-image/).",
       "",
       "## Before you export from Illustrator",
       "",
@@ -1101,7 +1101,7 @@
       "",
       "## Finish the export in the converter",
       "",
-      "When your PNG is ready, load it into the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) to dial in size, palette, and cleanup before the final export."
+      "When your PNG is ready, load it into the [pixel art converter](/) to dial in size, palette, and cleanup before the final export."
     ]
   },
   {
@@ -1118,7 +1118,7 @@
     "body": [
       "If you are learning how to pixelate an image online, start with the simplest goal: keep the main shapes readable, then reduce the colors until the result feels intentional instead of blurry. This step-by-step guide focuses on the core workflow beginners need first.",
       "",
-      "If you want to follow the steps with a real file, open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/). Once you finish this guide, the next good read is [How to Fix a Pixelated Image That Looks Blurry or Muddy](/blog/make-image-more-like-pixel/).",
+      "If you want to follow the steps with a real file, open the [Image to Pixel Art Converter](/). Once you finish this guide, the next good read is [How to Fix a Pixelated Image That Looks Blurry or Muddy](/blog/make-image-more-like-pixel/).",
       "",
       "## Before you start",
       "",
@@ -1172,7 +1172,7 @@
       "",
       "## Try the workflow on your own file",
       "",
-      "Open the [Image to Pixel Art Converter](/converter/image-to-pixel-art/) and run through the same four steps on a real image."
+      "Open the [image to pixel art](/) converter and run through the same four steps on a real image."
     ]
   }
 ]
